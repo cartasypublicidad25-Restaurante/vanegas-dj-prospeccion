@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooftops y sitios — Vanegas DJ</title>
+<style>
+  :root { --bg:#05070B; --card:#0E1824; --line:rgba(243,238,228,.13); --txt:#F3EEE4; --muted:rgba(243,238,228,.58); --gold:#C9965B; --gold2:#E7BE8C; --teal:#1E6B73; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.45; }
+  a { color:inherit; }
+  header { position:sticky; top:0; z-index:10; background:rgba(5,7,11,.93); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); padding:14px 16px 12px; }
+  header h1 { margin:0 0 4px; font-size:19px; letter-spacing:-.01em; }
+  header p { margin:0 0 8px; color:var(--muted); font-size:12.5px; line-height:1.5; }
+  header p b { color:var(--gold2); }
+  .barra { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  .barra input[type=search] { flex:1 1 200px; min-width:0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#0A1018; color:var(--txt); font-size:14px; }
+  .barra select { padding:10px 28px 10px 10px; border:1px solid var(--line); border-radius:10px; background:#0A1018; color:var(--txt); font-size:13px; }
+  .barra label { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px; white-space:nowrap; }
+  .prog { font-size:12.5px; font-weight:700; color:var(--gold2); margin-left:auto; white-space:nowrap; }
+  main { max-width:820px; margin:0 auto; padding:14px 12px 90px; display:flex; flex-direction:column; gap:12px; }
+  .card { background:linear-gradient(150deg,rgba(243,238,228,.065),rgba(243,238,228,.02) 46%,rgba(30,107,115,.06)); border:1px solid var(--line); border-radius:18px; padding:15px 15px 14px; }
+  .card.enviado { opacity:.5; }
+  .card.enviado .msg { text-decoration:line-through; }
+  .top { display:flex; align-items:flex-start; gap:10px; }
+  .num { background:var(--gold); color:#05070B; font-weight:800; font-size:12px; min-width:29px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+  .who { flex:1; min-width:0; }
+  .who h2 { margin:0; font-size:15.5px; line-height:1.25; }
+  .ig { display:inline-block; margin-top:2px; font-size:12.5px; color:var(--gold2); text-decoration:none; }
+  .done { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px; white-space:nowrap; cursor:pointer; padding-top:3px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 6px; }
+  .tag { font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; border:1px solid rgba(201,150,91,.35); border-radius:999px; padding:3px 8px; color:var(--gold2); }
+  .ubic { margin:0; font-size:12.5px; color:var(--muted); }
+  .nota { margin:6px 0 0; font-size:13px; color:rgba(243,238,228,.78); }
+  .msg-wrap { margin-top:10px; }
+  .msg-wrap summary { cursor:pointer; font-size:12px; font-weight:700; color:var(--gold2); }
+  .msg { margin:8px 0 0; padding:10px 12px; background:rgba(5,7,11,.5); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:0 10px 10px 0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; line-height:1.5; color:rgba(243,238,228,.9); }
+  .acciones { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { font:inherit; font-size:12.5px; font-weight:700; padding:9px 14px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--txt); text-decoration:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+  .btn.dm { background:linear-gradient(135deg,var(--gold),#D9A56B); color:#05070B; border-color:transparent; flex:1 1 100%; padding:11px 14px; }
+  .btn.copy { background:rgba(243,238,228,.07); }
+  .btn.ghost { color:var(--muted); }
+  .btn:active { transform:scale(.98); }
+  footer { position:fixed; bottom:0; left:0; right:0; background:rgba(5,7,11,.94); border-top:1px solid var(--line); padding:8px 14px; text-align:center; font-size:11px; color:var(--muted); }
+  .toast { position:fixed; left:50%; bottom:52px; transform:translate(-50%,12px); opacity:0; pointer-events:none; max-width:calc(100% - 28px); background:var(--gold); color:#05070B; font-size:12.5px; font-weight:700; padding:10px 14px; border-radius:12px; text-align:center; transition:opacity .25s ease, transform .25s ease; z-index:30; }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
+  @media (max-width:520px) { .top { flex-wrap:wrap; } .done { width:100%; padding-left:39px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rooftops y sitios — Vanegas DJ</h1>
+  <p><b>37 contactos</b> para enviar DM desde Instagram. Toca <b>Abrir DM y copiar texto</b>: se copia el mensaje y se abre el chat. En Instagram mantén pulsado el campo y elige <b>Pegar</b>, luego envía. Un mensaje por lugar, sin prisa.</p>
+  <div class="barra">
+    <input type="search" id="buscar" placeholder="Buscar lugar, @usuario, zona…" aria-label="Buscar lugar o usuario">
+    <select id="zona" aria-label="Filtrar por zona"><option value="">Todas las zonas</option><option value="Bello">Bello</option><option value="Laureles">Laureles</option><option value="Poblado">Poblado</option><option value="Envigado / Sabaneta">Envigado / Sabaneta</option></select>
+    <label><input type="checkbox" id="ocultarEnv"> Ocultar enviados</label>
+    <span class="prog" id="prog">Enviados 0 de 37</span>
+  </div>
+</header>
+<main id="lista">
+    <article class="card" data-n="1" data-zone="Bello" data-busca="muska rooftop @muskarooftop bello rooftop restaurante-bar bello · obrero (cra 50 #37-13, piso 9)">
+      <div class="top">
+        <span class="num">1</span>
+        <div class="who">
+          <h2>Muska Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/muskarooftop/" target="_blank" rel="noopener">@muskarooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="1"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Bello</span><span class="tag">Rooftop restaurante-bar</span></div>
+      <p class="ubic">Bello · Obrero (Cra 50 #37-13, piso 9)</p>
+      <p class="nota">Terraza en altura, comida y coctelería; música en vivo los fines de semana.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Muska Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Muska Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/muskarooftop" target="_blank" rel="noopener" data-dm="muskarooftop" data-copy="1">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="1">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/muskarooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="2" data-zone="Bello" data-busca="muska pink @muskapink bello rooftop restaurante bello · niquía (diagonal 55 av 31-31, piso 3)">
+      <div class="top">
+        <span class="num">2</span>
+        <div class="who">
+          <h2>Muska Pink</h2>
+          <a class="ig" href="https://www.instagram.com/muskapink/" target="_blank" rel="noopener">@muskapink</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="2"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Bello</span><span class="tag">Rooftop restaurante</span></div>
+      <p class="ubic">Bello · Niquía (Diagonal 55 Av 31-31, piso 3)</p>
+      <p class="nota">Rooftop rosado; karaoke los miércoles y música en vivo los sábados.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Muska Pink 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Muska Pink: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/muskapink" target="_blank" rel="noopener" data-dm="muskapink" data-copy="2">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="2">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/muskapink/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="3" data-zone="Bello" data-busca="candela tropical rooftop @candela.rooftop bello rooftop bar / social club bello · obrero (cra 52 #33-34, piso 3)">
+      <div class="top">
+        <span class="num">3</span>
+        <div class="who">
+          <h2>Candela Tropical Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/candela.rooftop/" target="_blank" rel="noopener">@candela.rooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="3"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Bello</span><span class="tag">Rooftop bar / social club</span></div>
+      <p class="ubic">Bello · Obrero (Cra 52 #33-34, piso 3)</p>
+      <p class="nota">Rooftop tropical, música urbana y público joven; cuenta grande en Instagram (33K+).</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Candela Tropical Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Candela Tropical Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/candela.rooftop" target="_blank" rel="noopener" data-dm="candela.rooftop" data-copy="3">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="3">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/candela.rooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="4" data-zone="Bello" data-busca="lemon rooftop bello @lemonrooftopbello bello rooftop restaurante bello · niquía (cl 66 #57a-27)">
+      <div class="top">
+        <span class="num">4</span>
+        <div class="who">
+          <h2>Lemon Rooftop Bello</h2>
+          <a class="ig" href="https://www.instagram.com/lemonrooftopbello/" target="_blank" rel="noopener">@lemonrooftopbello</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="4"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Bello</span><span class="tag">Rooftop restaurante</span></div>
+      <p class="ubic">Bello · Niquía (Cl 66 #57A-27)</p>
+      <p class="nota">Restaurante rooftop con vista; plan de comida y celebraciones.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Lemon Rooftop Bello 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Lemon Rooftop Bello: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/lemonrooftopbello" target="_blank" rel="noopener" data-dm="lemonrooftopbello" data-copy="4">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="4">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/lemonrooftopbello/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="5" data-zone="Bello" data-busca="sky bar @skybarniquia bello rooftop bar bello · manchester / niquía">
+      <div class="top">
+        <span class="num">5</span>
+        <div class="who">
+          <h2>Sky Bar</h2>
+          <a class="ig" href="https://www.instagram.com/skybarniquia/" target="_blank" rel="noopener">@skybarniquia</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="5"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Bello</span><span class="tag">Rooftop bar</span></div>
+      <p class="ubic">Bello · Manchester / Niquía</p>
+      <p class="nota">Bar rooftop en Niquía; coctelería y ambiente de noche.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Sky Bar 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Sky Bar: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/skybarniquia" target="_blank" rel="noopener" data-dm="skybarniquia" data-copy="5">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="5">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/skybarniquia/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="6" data-zone="Bello" data-busca="gato x liebre tiki style @gatoxliebrebar bello bar tiki / lounge bello · pérez / madera (cra 52 #50-57)">
+      <div class="top">
+        <span class="num">6</span>
+        <div class="who">
+          <h2>Gato x Liebre Tiki Style</h2>
+          <a class="ig" href="https://www.instagram.com/gatoxliebrebar/" target="_blank" rel="noopener">@gatoxliebrebar</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="6"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Bello</span><span class="tag">Bar tiki / lounge</span></div>
+      <p class="ubic">Bello · Pérez / Madera (Cra 52 #50-57)</p>
+      <p class="nota">Bar tipo tiki, abierto viernes y sábados hasta la madrugada; ambiente rumbero.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Gato x Liebre Tiki Style 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Gato x Liebre Tiki Style: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/gatoxliebrebar" target="_blank" rel="noopener" data-dm="gatoxliebrebar" data-copy="6">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="6">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/gatoxliebrebar/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="7" data-zone="Laureles" data-busca="panorama rooftop bar @panoramarooftopbar laureles rooftop restaurante-bar laureles · bolivariana (cra 73) y provenza">
+      <div class="top">
+        <span class="num">7</span>
+        <div class="who">
+          <h2>Panorama Rooftop Bar</h2>
+          <a class="ig" href="https://www.instagram.com/panoramarooftopbar/" target="_blank" rel="noopener">@panoramarooftopbar</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="7"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Laureles</span><span class="tag">Rooftop restaurante-bar</span></div>
+      <p class="ubic">Laureles · Bolivariana (Cra 73) y Provenza</p>
+      <p class="nota">Terraza con DJs en vivo viernes y sábados; dos sedes.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Panorama Rooftop Bar 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Panorama Rooftop Bar: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/panoramarooftopbar" target="_blank" rel="noopener" data-dm="panoramarooftopbar" data-copy="7">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="7">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/panoramarooftopbar/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="8" data-zone="Laureles" data-busca="piso 10 rooftop @piso10rooftop laureles rooftop restaurante-bar laureles · florida nueva (cl 44a #71-63, piso 10)">
+      <div class="top">
+        <span class="num">8</span>
+        <div class="who">
+          <h2>Piso 10 Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/piso10rooftop/" target="_blank" rel="noopener">@piso10rooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="8"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Laureles</span><span class="tag">Rooftop restaurante-bar</span></div>
+      <p class="ubic">Laureles · Florida Nueva (Cl 44A #71-63, piso 10)</p>
+      <p class="nota">Rooftop elegante en Hotel Sonata 44; celebraciones y eventos.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Piso 10 Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Piso 10 Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/piso10rooftop" target="_blank" rel="noopener" data-dm="piso10rooftop" data-copy="8">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="8">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/piso10rooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="9" data-zone="Laureles" data-busca="laurel rooftop @laurelrooftop laureles rooftop bar laureles · primer parque (cl 39d #73-118)">
+      <div class="top">
+        <span class="num">9</span>
+        <div class="who">
+          <h2>Laurel Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/laurelrooftop/" target="_blank" rel="noopener">@laurelrooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="9"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Laureles</span><span class="tag">Rooftop bar</span></div>
+      <p class="ubic">Laureles · Primer Parque (Cl 39D #73-118)</p>
+      <p class="nota">Rooftop junto al Primer Parque de Laureles; karaoke viernes y sábados y música.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Laurel Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Laurel Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/laurelrooftop" target="_blank" rel="noopener" data-dm="laurelrooftop" data-copy="9">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="9">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/laurelrooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="10" data-zone="Laureles" data-busca="infinito rooftop @infinitorooftop laureles rooftop gastrobar laureles · hotel laureles selection (dg 74a #33-103, piso 13)">
+      <div class="top">
+        <span class="num">10</span>
+        <div class="who">
+          <h2>Infinito Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/infinitorooftop/" target="_blank" rel="noopener">@infinitorooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="10"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Laureles</span><span class="tag">Rooftop gastrobar</span></div>
+      <p class="ubic">Laureles · Hotel Laureles Selection (Dg 74A #33-103, piso 13)</p>
+      <p class="nota">Vista 360°, música, brunch y eventos; tiene DJs.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Infinito Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Infinito Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/infinitorooftop" target="_blank" rel="noopener" data-dm="infinitorooftop" data-copy="10">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="10">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/infinitorooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="11" data-zone="Laureles" data-busca="lavocaderia rooftop @lavocaderia laureles rooftop restaurante-bar laureles · mythical hotel (cra 66b #34-86, piso 6)">
+      <div class="top">
+        <span class="num">11</span>
+        <div class="who">
+          <h2>Lavocaderia Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/lavocaderia/" target="_blank" rel="noopener">@lavocaderia</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="11"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Laureles</span><span class="tag">Rooftop restaurante-bar</span></div>
+      <p class="ubic">Laureles · Mythical Hotel (Cra 66B #34-86, piso 6)</p>
+      <p class="nota">Terraza con coctelería de autor; after office y celebraciones.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Lavocaderia Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Lavocaderia Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/lavocaderia" target="_blank" rel="noopener" data-dm="lavocaderia" data-copy="11">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="11">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/lavocaderia/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="12" data-zone="Laureles" data-busca="lotus rooftop @lotus.mde laureles rooftop restaurante-bar laureles">
+      <div class="top">
+        <span class="num">12</span>
+        <div class="who">
+          <h2>Lotus Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/lotus.mde/" target="_blank" rel="noopener">@lotus.mde</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="12"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Laureles</span><span class="tag">Rooftop restaurante-bar</span></div>
+      <p class="ubic">Laureles</p>
+      <p class="nota">Rooftop con entretenimiento en vivo: saxofón, DJ sets y shows; noches especiales.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Lotus Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Lotus Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/lotus.mde" target="_blank" rel="noopener" data-dm="lotus.mde" data-copy="12">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="12">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/lotus.mde/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="13" data-zone="Laureles" data-busca="zélebre azotea @zelebreazotea laureles rooftop restaurante-bar laureles · estadio (cra 76 #35-09) y manrique">
+      <div class="top">
+        <span class="num">13</span>
+        <div class="who">
+          <h2>Zélebre Azotea</h2>
+          <a class="ig" href="https://www.instagram.com/zelebreazotea/" target="_blank" rel="noopener">@zelebreazotea</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="13"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Laureles</span><span class="tag">Rooftop restaurante-bar</span></div>
+      <p class="ubic">Laureles · Estadio (Cra 76 #35-09) y Manrique</p>
+      <p class="nota">Azotea con vista panorámica, música en vivo los fines de semana y carta amplia.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Zélebre Azotea 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Zélebre Azotea: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/zelebreazotea" target="_blank" rel="noopener" data-dm="zelebreazotea" data-copy="13">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="13">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/zelebreazotea/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="14" data-zone="Poblado" data-busca="envy rooftop @envyrooftop1 poblado rooftop bar / club el poblado · the charlee hotel (pisos 17-18)">
+      <div class="top">
+        <span class="num">14</span>
+        <div class="who">
+          <h2>Envy Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/envyrooftop1/" target="_blank" rel="noopener">@envyrooftop1</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="14"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop bar / club</span></div>
+      <p class="ubic">El Poblado · The Charlee Hotel (pisos 17-18)</p>
+      <p class="nota">Rooftop icónico con piscina, DJs en vivo y vista 360°; público glamuroso.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Envy Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Envy Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/envyrooftop1" target="_blank" rel="noopener" data-dm="envyrooftop1" data-copy="14">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="14">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/envyrooftop1/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="15" data-zone="Poblado" data-busca="360 rooftop bar @360rooftop_bar poblado rooftop bar el poblado · haven hotel (cl 10a #36-29, piso 11)">
+      <div class="top">
+        <span class="num">15</span>
+        <div class="who">
+          <h2>360 Rooftop Bar</h2>
+          <a class="ig" href="https://www.instagram.com/360rooftop_bar/" target="_blank" rel="noopener">@360rooftop_bar</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="15"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop bar</span></div>
+      <p class="ubic">El Poblado · Haven Hotel (Cl 10A #36-29, piso 11)</p>
+      <p class="nota">Terraza panorámica con piscina climatizada; DJs los fines de semana.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de 360 Rooftop Bar 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para 360 Rooftop Bar: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/360rooftop_bar" target="_blank" rel="noopener" data-dm="360rooftop_bar" data-copy="15">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="15">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/360rooftop_bar/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="16" data-zone="Poblado" data-busca="mosquito rooftop @mosquito.social poblado rooftop bar el poblado · the somos hotel (cl 10a #40-19, piso 10)">
+      <div class="top">
+        <span class="num">16</span>
+        <div class="who">
+          <h2>Mosquito Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/mosquito.social/" target="_blank" rel="noopener">@mosquito.social</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="16"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop bar</span></div>
+      <p class="ubic">El Poblado · The Somos Hotel (Cl 10A #40-19, piso 10)</p>
+      <p class="nota">Ambiente tropical, DJ sets y fiestas; buen flujo de público joven.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Mosquito Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Mosquito Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/mosquito.social" target="_blank" rel="noopener" data-dm="mosquito.social" data-copy="16">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="16">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/mosquito.social/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="17" data-zone="Poblado" data-busca="la deriva rooftop @laderiva_ poblado rooftop pool bar el poblado · click clack hotel (cl 10b #37-19, piso 6)">
+      <div class="top">
+        <span class="num">17</span>
+        <div class="who">
+          <h2>La Deriva Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/laderiva_/" target="_blank" rel="noopener">@laderiva_</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="17"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop pool bar</span></div>
+      <p class="ubic">El Poblado · Click Clack Hotel (Cl 10B #37-19, piso 6)</p>
+      <p class="nota">Rooftop con piscina y lounge; tardes y noches relajadas.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de La Deriva Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para La Deriva Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/laderiva_" target="_blank" rel="noopener" data-dm="laderiva_" data-copy="17">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="17">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/laderiva_/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="18" data-zone="Poblado" data-busca="náufrago rooftop @naufrago_mde poblado rooftop bar el poblado · click clack hotel (cra 37 #10a-29)">
+      <div class="top">
+        <span class="num">18</span>
+        <div class="who">
+          <h2>Náufrago Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/naufrago_mde/" target="_blank" rel="noopener">@naufrago_mde</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="18"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop bar</span></div>
+      <p class="ubic">El Poblado · Click Clack Hotel (Cra 37 #10A-29)</p>
+      <p class="nota">Terraza de madera y balcones de vidrio; cócteles y música.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Náufrago Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Náufrago Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/naufrago_mde" target="_blank" rel="noopener" data-dm="naufrago_mde" data-copy="18">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="18">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/naufrago_mde/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="19" data-zone="Poblado" data-busca="etro rooftop @etro.rooftop poblado rooftop bar el poblado · binn hotel (cra 25 #10-51, piso 16)">
+      <div class="top">
+        <span class="num">19</span>
+        <div class="who">
+          <h2>Etro Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/etro.rooftop/" target="_blank" rel="noopener">@etro.rooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="19"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop bar</span></div>
+      <p class="ubic">El Poblado · Binn Hotel (Cra 25 #10-51, piso 16)</p>
+      <p class="nota">Sunset sessions con música en vivo y DJ nights de jueves a sábado.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Etro Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Etro Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/etro.rooftop" target="_blank" rel="noopener" data-dm="etro.rooftop" data-copy="19">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="19">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/etro.rooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="20" data-zone="Poblado" data-busca="instinto rooftop @instintorooftop poblado rooftop bar el poblado">
+      <div class="top">
+        <span class="num">20</span>
+        <div class="who">
+          <h2>Instinto Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/instintorooftop/" target="_blank" rel="noopener">@instintorooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="20"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop bar</span></div>
+      <p class="ubic">El Poblado</p>
+      <p class="nota">Rooftop de cócteles; revisar agenda vigente antes de escribir.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Instinto Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Instinto Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/instintorooftop" target="_blank" rel="noopener" data-dm="instintorooftop" data-copy="20">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="20">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/instintorooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="21" data-zone="Poblado" data-busca="inzolente rooftop @inzolenterooftop poblado rooftop terraza de eventos el poblado · hashtag 98">
+      <div class="top">
+        <span class="num">21</span>
+        <div class="who">
+          <h2>Inzolente Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/inzolenterooftop/" target="_blank" rel="noopener">@inzolenterooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="21"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop terraza de eventos</span></div>
+      <p class="ubic">El Poblado · Hashtag 98</p>
+      <p class="nota">La terraza más grande de la ciudad, vista 360°; espacio para eventos.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Inzolente Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Inzolente Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/inzolenterooftop" target="_blank" rel="noopener" data-dm="inzolenterooftop" data-copy="21">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="21">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/inzolenterooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="22" data-zone="Poblado" data-busca="ene rooftop @ene.rooftop poblado rooftop coctelería provenza · cra 35 #8a-72, piso 3">
+      <div class="top">
+        <span class="num">22</span>
+        <div class="who">
+          <h2>Ene Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/ene.rooftop/" target="_blank" rel="noopener">@ene.rooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="22"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop coctelería</span></div>
+      <p class="ubic">Provenza · Cra 35 #8A-72, piso 3</p>
+      <p class="nota">Coctelería artesanal, hookah y música en vivo; abierto hasta tarde.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Ene Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Ene Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/ene.rooftop" target="_blank" rel="noopener" data-dm="ene.rooftop" data-copy="22">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="22">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/ene.rooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="23" data-zone="Poblado" data-busca="victoria roof garden @victoria.roofgarden poblado rooftop bar provenza · cra 35 #8a-73">
+      <div class="top">
+        <span class="num">23</span>
+        <div class="who">
+          <h2>Victoria Roof Garden</h2>
+          <a class="ig" href="https://www.instagram.com/victoria.roofgarden/" target="_blank" rel="noopener">@victoria.roofgarden</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="23"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop bar</span></div>
+      <p class="ubic">Provenza · Cra 35 #8A-73</p>
+      <p class="nota">Bar rooftop con DJs y ambiente juvenil; abierto hasta 4 a.m. jueves a sábado.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Victoria Roof Garden 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Victoria Roof Garden: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/victoria.roofgarden" target="_blank" rel="noopener" data-dm="victoria.roofgarden" data-copy="23">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="23">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/victoria.roofgarden/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="24" data-zone="Poblado" data-busca="palma pitón @palmapiton.mde poblado rooftop restaurant &amp; bar el poblado · the somos bold hotel">
+      <div class="top">
+        <span class="num">24</span>
+        <div class="who">
+          <h2>Palma Pitón</h2>
+          <a class="ig" href="https://www.instagram.com/palmapiton.mde/" target="_blank" rel="noopener">@palmapiton.mde</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="24"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop restaurant &amp; bar</span></div>
+      <p class="ubic">El Poblado · The Somos Bold Hotel</p>
+      <p class="nota">Rooftop con jardín y brunch; buena vista y cócteles.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Palma Pitón 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Palma Pitón: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/palmapiton.mde" target="_blank" rel="noopener" data-dm="palmapiton.mde" data-copy="24">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="24">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/palmapiton.mde/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="25" data-zone="Poblado" data-busca="cannario rooftop @cannario.rooftop poblado rooftop restaurante-bar el poblado · blues living suites (piso 5)">
+      <div class="top">
+        <span class="num">25</span>
+        <div class="who">
+          <h2>Cannario Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/cannario.rooftop/" target="_blank" rel="noopener">@cannario.rooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="25"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop restaurante-bar</span></div>
+      <p class="ubic">El Poblado · Blues Living Suites (piso 5)</p>
+      <p class="nota">Restaurante rooftop con DJ; cenas y celebraciones.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Cannario Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Cannario Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/cannario.rooftop" target="_blank" rel="noopener" data-dm="cannario.rooftop" data-copy="25">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="25">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/cannario.rooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="26" data-zone="Poblado" data-busca="mamba negra @mambanegra.22 poblado restaurante-bar / rooftop el poblado · sector las palmas">
+      <div class="top">
+        <span class="num">26</span>
+        <div class="who">
+          <h2>Mamba Negra</h2>
+          <a class="ig" href="https://www.instagram.com/mambanegra.22/" target="_blank" rel="noopener">@mambanegra.22</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="26"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Restaurante-bar / rooftop</span></div>
+      <p class="ubic">El Poblado · sector Las Palmas</p>
+      <p class="nota">Vista de la ciudad, salsa en vivo y DJ sets; ambiente de resto-club.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Mamba Negra 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Mamba Negra: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/mambanegra.22" target="_blank" rel="noopener" data-dm="mambanegra.22" data-copy="26">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="26">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/mambanegra.22/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="27" data-zone="Poblado" data-busca="enso medellín @enso.mde poblado rooftop restaurante-bar el poblado">
+      <div class="top">
+        <span class="num">27</span>
+        <div class="who">
+          <h2>Enso Medellín</h2>
+          <a class="ig" href="https://www.instagram.com/enso.mde/" target="_blank" rel="noopener">@enso.mde</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="27"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop restaurante-bar</span></div>
+      <p class="ubic">El Poblado</p>
+      <p class="nota">Rooftop con música y coctelería; ambiente moderno.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Enso Medellín 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Enso Medellín: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/enso.mde" target="_blank" rel="noopener" data-dm="enso.mde" data-copy="27">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="27">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/enso.mde/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="28" data-zone="Poblado" data-busca="ndn rooftop @ndnrooftop poblado rooftop restaurante-bar el poblado · cra 34 #08a-10">
+      <div class="top">
+        <span class="num">28</span>
+        <div class="who">
+          <h2>NDN Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/ndnrooftop/" target="_blank" rel="noopener">@ndnrooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="28"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop restaurante-bar</span></div>
+      <p class="ubic">El Poblado · Cra 34 #08A-10</p>
+      <p class="nota">Abierto hasta 2 a.m.; brunch, cena y noche con música.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de NDN Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para NDN Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/ndnrooftop" target="_blank" rel="noopener" data-dm="ndnrooftop" data-copy="28">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="28">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/ndnrooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="29" data-zone="Poblado" data-busca="el zarzo rooftop @elzarzorooftop poblado rooftop bar de hotel provenza · hotel el zarzo (cra 38 #10a-29)">
+      <div class="top">
+        <span class="num">29</span>
+        <div class="who">
+          <h2>El Zarzo Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/elzarzorooftop/" target="_blank" rel="noopener">@elzarzorooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="29"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop bar de hotel</span></div>
+      <p class="ubic">Provenza · Hotel El Zarzo (Cra 38 #10A-29)</p>
+      <p class="nota">Rooftop íntimo de cócteles; huéspedes y público local.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de El Zarzo Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para El Zarzo Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/elzarzorooftop" target="_blank" rel="noopener" data-dm="elzarzorooftop" data-copy="29">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="29">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/elzarzorooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="30" data-zone="Poblado" data-busca="ziruma tiki bar @zirumarooftop poblado rooftop tiki bar manila · los patios (cra 43e #11-38)">
+      <div class="top">
+        <span class="num">30</span>
+        <div class="who">
+          <h2>Ziruma Tiki Bar</h2>
+          <a class="ig" href="https://www.instagram.com/zirumarooftop/" target="_blank" rel="noopener">@zirumarooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="30"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop tiki bar</span></div>
+      <p class="ubic">Manila · Los Patios (Cra 43E #11-38)</p>
+      <p class="nota">Bar tiki en rooftop de hostel; viajeros, eventos y ambiente relajado.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Ziruma Tiki Bar 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Ziruma Tiki Bar: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/zirumarooftop" target="_blank" rel="noopener" data-dm="zirumarooftop" data-copy="30">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="30">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/zirumarooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="31" data-zone="Poblado" data-busca="bololoi rooftop @bololoi.mde poblado rooftop bar el poblado · masaya (calle 8 #43a-89, piso 8)">
+      <div class="top">
+        <span class="num">31</span>
+        <div class="who">
+          <h2>Bololoi Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/bololoi.mde/" target="_blank" rel="noopener">@bololoi.mde</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="31"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop bar</span></div>
+      <p class="ubic">El Poblado · Masaya (Calle 8 #43A-89, piso 8)</p>
+      <p class="nota">Rooftop de hostel con ambiente social; eventos y DJs.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Bololoi Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Bololoi Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/bololoi.mde" target="_blank" rel="noopener" data-dm="bololoi.mde" data-copy="31">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="31">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/bololoi.mde/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="32" data-zone="Poblado" data-busca="the up garden rooftop @theupgardenrooftop poblado rooftop jardín / gastropub el poblado · the art hotel (cra 41 #9-31, piso 6)">
+      <div class="top">
+        <span class="num">32</span>
+        <div class="who">
+          <h2>The Up Garden Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/theupgardenrooftop/" target="_blank" rel="noopener">@theupgardenrooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="32"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop jardín / gastropub</span></div>
+      <p class="ubic">El Poblado · The Art Hotel (Cra 41 #9-31, piso 6)</p>
+      <p class="nota">Terraza-jardín con música, cócteles y gastronomía; eventos.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de The Up Garden Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para The Up Garden Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/theupgardenrooftop" target="_blank" rel="noopener" data-dm="theupgardenrooftop" data-copy="32">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="32">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/theupgardenrooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="33" data-zone="Poblado" data-busca="azuma rooftop @azuma_rooftop poblado rooftop restaurante fusión el poblado · provenza">
+      <div class="top">
+        <span class="num">33</span>
+        <div class="who">
+          <h2>Azuma Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/azuma_rooftop/" target="_blank" rel="noopener">@azuma_rooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="33"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Poblado</span><span class="tag">Rooftop restaurante fusión</span></div>
+      <p class="ubic">El Poblado · Provenza</p>
+      <p class="nota">Cocina fusión, sunset parties con DJ y ambiente elegante.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Azuma Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Azuma Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/azuma_rooftop" target="_blank" rel="noopener" data-dm="azuma_rooftop" data-copy="33">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="33">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/azuma_rooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="34" data-zone="Envigado / Sabaneta" data-busca="gaby rooftop @gabyrooftop envigado / sabaneta rooftop restaurante-bar envigado · la magnolia (diagonal 31d, tv 32 sur #39)">
+      <div class="top">
+        <span class="num">34</span>
+        <div class="who">
+          <h2>Gaby Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/gabyrooftop/" target="_blank" rel="noopener">@gabyrooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="34"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Envigado / Sabaneta</span><span class="tag">Rooftop restaurante-bar</span></div>
+      <p class="ubic">Envigado · La Magnolia (Diagonal 31D, Tv 32 Sur #39)</p>
+      <p class="nota">Cocina internacional y coctelería; eventos privados y celebraciones; vista.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Gaby Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Gaby Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/gabyrooftop" target="_blank" rel="noopener" data-dm="gabyrooftop" data-copy="34">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="34">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/gabyrooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="35" data-zone="Envigado / Sabaneta" data-busca="la llamita cerveza y parrilla @lallamitacervezayparrilla envigado / sabaneta rooftop parrilla / cerveza envigado · c.c. viva (rooftop piso 4)">
+      <div class="top">
+        <span class="num">35</span>
+        <div class="who">
+          <h2>La Llamita Cerveza y Parrilla</h2>
+          <a class="ig" href="https://www.instagram.com/lallamitacervezayparrilla/" target="_blank" rel="noopener">@lallamitacervezayparrilla</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="35"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Envigado / Sabaneta</span><span class="tag">Rooftop parrilla / cerveza</span></div>
+      <p class="ubic">Envigado · C.C. Viva (rooftop piso 4)</p>
+      <p class="nota">Parrilla, picadas y cócteles; ambiente informal y concurrido.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de La Llamita Cerveza y Parrilla 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para La Llamita Cerveza y Parrilla: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/lallamitacervezayparrilla" target="_blank" rel="noopener" data-dm="lallamitacervezayparrilla" data-copy="35">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="35">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/lallamitacervezayparrilla/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="36" data-zone="Envigado / Sabaneta" data-busca="místico rooftop @misticosabaneta envigado / sabaneta rooftop gastrobar sabaneta · parque de sabaneta, piso 2">
+      <div class="top">
+        <span class="num">36</span>
+        <div class="who">
+          <h2>Místico Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/misticosabaneta/" target="_blank" rel="noopener">@misticosabaneta</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="36"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Envigado / Sabaneta</span><span class="tag">Rooftop gastrobar</span></div>
+      <p class="ubic">Sabaneta · Parque de Sabaneta, piso 2</p>
+      <p class="nota">Terraza frente al parque, coctelería y eventos; planes de tarde y noche.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Místico Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para Místico Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/misticosabaneta" target="_blank" rel="noopener" data-dm="misticosabaneta" data-copy="36">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="36">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/misticosabaneta/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="37" data-zone="Envigado / Sabaneta" data-busca="la matrona rooftop @restobarlamatrona envigado / sabaneta rooftop &amp; restobar sabaneta · hotel 45 park (cra 45 #71 sur-24, piso 6)">
+      <div class="top">
+        <span class="num">37</span>
+        <div class="who">
+          <h2>La Matrona Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/restobarlamatrona/" target="_blank" rel="noopener">@restobarlamatrona</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="37"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Envigado / Sabaneta</span><span class="tag">Rooftop &amp; restobar</span></div>
+      <p class="ubic">Sabaneta · Hotel 45 Park (Cra 45 #71 Sur-24, piso 6)</p>
+      <p class="nota">Terraza con vista, música en vivo, celebraciones y público local.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de La Matrona Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para rooftops, lounges y restaurantes, con cabina Pioneer DDJ-SR + Serato.
+
+Me encantaría que escucharan mi propuesta para La Matrona Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para esta temporada?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/restobarlamatrona" target="_blank" rel="noopener" data-dm="restobarlamatrona" data-copy="37">Abrir DM y copiar texto ↗</a>
+        <button class="btn copy" type="button" data-copy-btn="37">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/restobarlamatrona/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+</main>
+<footer>Progreso guardado en este navegador · Hecho para Vanegas DJ · 2026</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var clave="vanegas_dj_rooftops_enviados_v1";
+  var estado={};
+  try { estado=JSON.parse(localStorage.getItem(clave)||"{}"); } catch(e) {}
+  var cards=Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var toastEl=document.getElementById("toast"); var toastTimer=null;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ toastEl.classList.remove("show"); }, 4200); }
+  function pinta(){
+    var hechos=0;
+    cards.forEach(function(c){
+      var n=c.dataset.n; var listo=!!estado[n];
+      c.classList.toggle("enviado",listo);
+      var cb=c.querySelector("input[data-check]"); if(cb) cb.checked=listo;
+      if(listo) hechos++;
+    });
+    document.getElementById("prog").textContent="Enviados "+hechos+" de "+cards.length;
+  }
+  function guarda(){ try { localStorage.setItem(clave,JSON.stringify(estado)); } catch(e) {} pinta(); }
+  function copiar(txt, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); }, function(){ cb(fallback(txt)); });
+    } else { cb(fallback(txt)); }
+  }
+  function fallback(txt){
+    var ta=document.createElement("textarea"); ta.value=txt; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.top="-1000px"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,ta.value.length);
+    var ok=false; try { ok=document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  cards.forEach(function(c){
+    c.querySelector("input[data-check]").addEventListener("change",function(ev){ estado[c.dataset.n]=ev.target.checked; guarda(); });
+    function msgDe(){
+      var n=c.dataset.n;
+      for(var i=0;i<cards.length;i++){} // placeholder
+      return c.querySelector(".msg").textContent;
+    }
+    c.querySelector(".btn.copy").addEventListener("click", function(){
+      copiar(msgDe(), function(ok){ toast(ok ? "Mensaje copiado. Pégalo en el chat de Instagram." : "No se pudo copiar: abre «Ver mensaje» y cópialo manualmente."); });
+    });
+    var dm=c.querySelector(".btn.dm");
+    if(dm) dm.addEventListener("click", function(){
+      // No se previene el clic: el enlace ig.me/m/usuario abre el DM en la app o pestaña nueva.
+      copiar(msgDe(), function(ok){ toast(ok ? "Texto copiado. En Instagram mantén pulsado el chat y elige Pegar." : "Abre «Ver mensaje», copia el texto y pégalo en el chat."); });
+    });
+  });
+  var buscar=document.getElementById("buscar"), zona=document.getElementById("zona"), ocultar=document.getElementById("ocultarEnv");
+  function filtra(){
+    var q=buscar.value.trim().toLowerCase(); var z=zona.value; var o=ocultar.checked;
+    cards.forEach(function(c){
+      var va=(!q || c.dataset.busca.indexOf(q)!==-1) && (!z || c.dataset.zone===z) && !(o && estado[c.dataset.n]);
+      c.style.display=va ? "" : "none";
+    });
+  }
+  buscar.addEventListener("input",filtra); zona.addEventListener("change",filtra); ocultar.addEventListener("change",filtra);
+  pinta();
+})();
+</script>
+</body>
+</html>

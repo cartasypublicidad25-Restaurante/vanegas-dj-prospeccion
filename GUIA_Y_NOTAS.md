@@ -50,5 +50,12 @@ Recomendaciones: enviar 15–20 DMs por día como máximo, personalizar si se co
 - El documento ya indica: «Envía desde el WhatsApp del celular de PC/Mac».
 
 ## Publicación del documento de DJ
-- Repo público: `cartasypublicidad25-Restaurante/vanegas-dj-prospeccion` (GitHub Pages). URL: https://cartasypublicidad25-restaurante.github.io/vanegas-dj-prospeccion/
+- Repo público: `cartasypublicidad25-Restaurante/vanegas-dj-prospeccion` (GitHub Pages).
+- URL para el celular de DJ: https://cartasypublicidad25-restaurante.github.io/vanegas-dj-prospeccion/
+- URL directa al documento: https://cartasypublicidad25-restaurante.github.io/vanegas-dj-prospeccion/PROSPECCION_ROOFTOPS_DJ.html
+- En Mac (misma red Wi-Fi): http://192.168.0.9:8774/PROSPECCION_ROOFTOPS_DJ.html
+- QR (celular de DJ): `QR_PROSPECCION_ROOFTOPS_DJ.png` en esta carpeta y en `~/Downloads/`.
 - Es público porque solo contiene nombres/handles públicos de negocios y el mensaje de presentación; no incluye teléfonos ni datos privados de clientes.
+
+### Sobre «abrir el DM y pegar el texto solo»
+Instagram no tiene un link oficial que deje el texto escrito dentro del chat (a diferencia de WhatsApp con `wa.me/?text=`). Por eso el botón **Abrir DM y copiar texto** hace dos cosas a la vez: copia el mensaje al portapapeles y abre `ig.me/m/usuario` en el chat. En el celular solo hay que mantener pulsado el campo del mensaje, tocar **Pegar** y enviar. En HTTPS (GitHub Pages) la copia funciona mejor que en `http` local.
