@@ -59,3 +59,14 @@ Recomendaciones: enviar 15–20 DMs por día como máximo, personalizar si se co
 
 ### Sobre «abrir el DM y pegar el texto solo»
 Instagram no tiene un link oficial que deje el texto escrito dentro del chat (a diferencia de WhatsApp con `wa.me/?text=`). Por eso el botón **Abrir DM y copiar texto** hace dos cosas a la vez: copia el mensaje al portapapeles y abre `ig.me/m/usuario` en el chat. En el celular solo hay que mantener pulsado el campo del mensaje, tocar **Pegar** y enviar. En HTTPS (GitHub Pages) la copia funciona mejor que en `http` local.
+
+## Lista Oriente antioqueño (Marinilla y alrededores) — agregada 23 dic 2026
+- Carpeta: `oriente/` con `index.html` (y copia `PROSPECCION_ORIENTE_DJ.html`), `oriente_antioqueno_dj.csv` y `QR_ORIENTE_DJ.png`.
+- URL pública: https://cartasypublicidad25-restaurante.github.io/vanegas-dj-prospeccion/oriente/
+- 31 contactos verificados por búsqueda web (perfiles de Instagram enlazados en resultados/directorios; 10 con WhatsApp público):
+  - Marinilla (14): Hacienda Riojana, Eventos La Doña, Casa Corona, Las Vegas Salón de Eventos, Hotel La Capilla, Piscilago Marinilla, Ocaso Rooftop, La Solana Pub, Amasenda, Elemental, La Pastina Hacedor, Las Parchadas, Casa Floral Alojamientos, Qué Chicharrón.
+  - Rionegro / San Antonio (9): Hacienda Charcomanso, Roca & Casona, Aqua Refugio, Finca La Zarzuela, Casa Flora Vivarium, Casa León Rooftop, Zelavi, Mamasita Medallo, El Patio de San Antonio.
+  - La Ceja / Guarne / El Santuario / El Carmen (8): Yerbabuena Eventos, Eventos Portal de Las Flores, Montana Centro de Eventos, Villa Esperanza, Bendito Campestre, Finca Villa Natalia, Finca Las Dos Palmas, Alfahar Hotel.
+- Mismo funcionamiento que la lista de rooftops: botón “Abrir DM y copiar texto” (copia + abre `ig.me/m/usuario`), botón “Abrir WhatsApp” con mensaje precargado cuando hay número público, “Copiar mensaje”, “Ver perfil”, buscador, filtro por zona, casilla Enviado y contador guardado en el navegador.
+- Mensaje adaptado a fincas, restaurantes, eventos privados y rooftops, mencionando que estará por Marinilla y el Oriente antioqueño.
+- Descartados por no poder verificar bien su cuenta/lugar: Balneario La Melu, Hacienda La Extremadura (se puede contactar por laextremadura.com), Finca Los Pinos, Country Collection.

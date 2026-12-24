@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oriente antioqueño — Vanegas DJ</title>
+<style>
+  :root { --bg:#05070B; --card:#0E1824; --line:rgba(243,238,228,.13); --txt:#F3EEE4; --muted:rgba(243,238,228,.58); --gold:#C9965B; --gold2:#E7BE8C; --teal:#1E6B73; --green:#1FA971; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.45; }
+  a { color:inherit; }
+  header { position:sticky; top:0; z-index:10; background:rgba(5,7,11,.93); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); padding:14px 16px 12px; }
+  header h1 { margin:0 0 4px; font-size:19px; letter-spacing:-.01em; }
+  header p { margin:0 0 8px; color:var(--muted); font-size:12.5px; line-height:1.5; }
+  header p b { color:var(--gold2); }
+  .barra { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  .barra input[type=search] { flex:1 1 200px; min-width:0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#0A1018; color:var(--txt); font-size:14px; }
+  .barra select { padding:10px 28px 10px 10px; border:1px solid var(--line); border-radius:10px; background:#0A1018; color:var(--txt); font-size:13px; max-width:100%; }
+  .barra label { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px; white-space:nowrap; }
+  .prog { font-size:12.5px; font-weight:700; color:var(--gold2); margin-left:auto; white-space:nowrap; }
+  main { max-width:820px; margin:0 auto; padding:14px 12px 90px; display:flex; flex-direction:column; gap:12px; }
+  .card { background:linear-gradient(150deg,rgba(243,238,228,.065),rgba(243,238,228,.02) 46%,rgba(30,107,115,.06)); border:1px solid var(--line); border-radius:18px; padding:15px 15px 14px; }
+  .card.enviado { opacity:.5; }
+  .card.enviado .msg { text-decoration:line-through; }
+  .top { display:flex; align-items:flex-start; gap:10px; }
+  .num { background:var(--gold); color:#05070B; font-weight:800; font-size:12px; min-width:29px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+  .who { flex:1; min-width:0; }
+  .who h2 { margin:0; font-size:15.5px; line-height:1.25; }
+  .ig { display:inline-block; margin-top:2px; font-size:12.5px; color:var(--gold2); text-decoration:none; }
+  .done { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px; white-space:nowrap; cursor:pointer; padding-top:3px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 6px; }
+  .tag { font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; border:1px solid rgba(201,150,91,.35); border-radius:999px; padding:3px 8px; color:var(--gold2); }
+  .ubic { margin:0; font-size:12.5px; color:var(--muted); }
+  .nota { margin:6px 0 0; font-size:13px; color:rgba(243,238,228,.78); }
+  .msg-wrap { margin-top:10px; }
+  .msg-wrap summary { cursor:pointer; font-size:12px; font-weight:700; color:var(--gold2); }
+  .msg { margin:8px 0 0; padding:10px 12px; background:rgba(5,7,11,.5); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:0 10px 10px 0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; line-height:1.5; color:rgba(243,238,228,.9); }
+  .acciones { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { font:inherit; font-size:12.5px; font-weight:700; padding:9px 14px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--txt); text-decoration:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+  .btn.dm { background:linear-gradient(135deg,var(--gold),#D9A56B); color:#05070B; border-color:transparent; flex:1 1 100%; padding:11px 14px; }
+  .btn.wa { background:var(--green); color:#04140d; border-color:transparent; flex:1 1 100%; padding:11px 14px; }
+  .btn.copy { background:rgba(243,238,228,.07); }
+  .btn.ghost { color:var(--muted); }
+  .btn:active { transform:scale(.98); }
+  footer { position:fixed; bottom:0; left:0; right:0; background:rgba(5,7,11,.94); border-top:1px solid var(--line); padding:8px 14px; text-align:center; font-size:11px; color:var(--muted); }
+  .toast { position:fixed; left:50%; bottom:52px; transform:translate(-50%,12px); opacity:0; pointer-events:none; max-width:calc(100% - 28px); background:var(--gold); color:#05070B; font-size:12.5px; font-weight:700; padding:10px 14px; border-radius:12px; text-align:center; transition:opacity .25s ease, transform .25s ease; z-index:30; }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
+  @media (max-width:520px) { .top { flex-wrap:wrap; } .done { width:100%; padding-left:39px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Oriente antioqueño — Vanegas DJ</h1>
+  <p><b>31 contactos</b> en Marinilla, Rionegro, San Antonio, La Ceja, Guarne, El Santuario y El Carmen. Toca <b>Abrir DM y copiar texto</b> (o <b>Abrir WhatsApp</b> si aparece): el mensaje queda listo para pegar o enviar. Un mensaje por lugar, sin prisa.</p>
+  <div class="barra">
+    <input type="search" id="buscar" placeholder="Buscar lugar, @usuario, zona…" aria-label="Buscar lugar o usuario">
+    <select id="zona" aria-label="Filtrar por zona"><option value="">Todas las zonas</option><option value="Marinilla">Marinilla</option><option value="Rionegro / San Antonio">Rionegro / San Antonio</option><option value="La Ceja / Guarne / Santuario / Carmen">La Ceja / Guarne / Santuario / Carmen</option></select>
+    <label><input type="checkbox" id="ocultarEnv"> Ocultar enviados</label>
+    <span class="prog" id="prog">Enviados 0 de 31</span>
+  </div>
+</header>
+<main id="lista">
+    <article class="card" data-n="1" data-zone="Marinilla" data-busca="hacienda riojana @haciendariojana marinilla finca / centro de eventos marinilla · sector alcaravanes eventos privados, sociales y corporativos. contacto: eventosriojana@gmail.com">
+      <div class="top">
+        <span class="num">1</span>
+        <div class="who">
+          <h2>Hacienda Riojana</h2>
+          <a class="ig" href="https://www.instagram.com/haciendariojana/" target="_blank" rel="noopener">@haciendariojana</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="1"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Finca / centro de eventos</span></div>
+      <p class="ubic">Marinilla · Sector Alcaravanes</p>
+      <p class="nota">Eventos privados, sociales y corporativos. Contacto: eventosriojana@gmail.com</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Hacienda Riojana 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Hacienda Riojana: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/haciendariojana" target="_blank" rel="noopener" data-dm="haciendariojana">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/haciendariojana/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="2" data-zone="Marinilla" data-busca="eventos la doña @eventos_la_d marinilla espacio campestre para eventos marinilla · vía campo alegre dos ambientes campestres para celebraciones; cotizan por dm.">
+      <div class="top">
+        <span class="num">2</span>
+        <div class="who">
+          <h2>Eventos La Doña</h2>
+          <a class="ig" href="https://www.instagram.com/eventos_la_d/" target="_blank" rel="noopener">@eventos_la_d</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="2"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Espacio campestre para eventos</span></div>
+      <p class="ubic">Marinilla · Vía Campo Alegre</p>
+      <p class="nota">Dos ambientes campestres para celebraciones; cotizan por DM.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Eventos La Doña 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Eventos La Doña: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/eventos_la_d" target="_blank" rel="noopener" data-dm="eventos_la_d">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/eventos_la_d/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="3" data-zone="Marinilla" data-busca="casa corona marinilla @casacoronamarinilla marinilla salón de eventos marinilla salón de eventos para bodas, cumpleaños y eventos corporativos; salón social amplio.">
+      <div class="top">
+        <span class="num">3</span>
+        <div class="who">
+          <h2>Casa Corona Marinilla</h2>
+          <a class="ig" href="https://www.instagram.com/casacoronamarinilla/" target="_blank" rel="noopener">@casacoronamarinilla</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="3"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Salón de eventos</span></div>
+      <p class="ubic">Marinilla</p>
+      <p class="nota">Salón de eventos para bodas, cumpleaños y eventos corporativos; salón social amplio.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Casa Corona Marinilla 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Casa Corona Marinilla: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/casacoronamarinilla" target="_blank" rel="noopener" data-dm="casacoronamarinilla">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/casacoronamarinilla/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="4" data-zone="Marinilla" data-busca="las vegas salón de eventos @lasvegaseventos marinilla salón de eventos marinilla · zona rosa (calle 30 #28-15) fiestas temáticas, quinceañeras, bodas y bautizos; atienden por whatsapp.">
+      <div class="top">
+        <span class="num">4</span>
+        <div class="who">
+          <h2>Las Vegas Salón de Eventos</h2>
+          <a class="ig" href="https://www.instagram.com/lasvegaseventos/" target="_blank" rel="noopener">@lasvegaseventos</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="4"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Salón de eventos</span></div>
+      <p class="ubic">Marinilla · Zona Rosa (Calle 30 #28-15)</p>
+      <p class="nota">Fiestas temáticas, quinceañeras, bodas y bautizos; atienden por WhatsApp.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Las Vegas Salón de Eventos 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Las Vegas Salón de Eventos: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/lasvegaseventos" target="_blank" rel="noopener" data-dm="lasvegaseventos">Abrir DM y copiar texto ↗</a>
+        <a class="btn wa" href="https://wa.me/573137712883?text=Hola%2C%20equipo%20de%20Las%20Vegas%20Sal%C3%B3n%20de%20Eventos%20%F0%9F%91%8B%0A%0ASoy%20Vanegas%20DJ%2C%20de%20Bello.%20Hago%20sets%20de%20Deep%20House%2C%20Jazz%20House%20y%20Soulful%20House%20para%20fincas%2C%20restaurantes%2C%20eventos%20privados%20y%20rooftops%2C%20con%20cabina%20Pioneer%20DDJ-SR%20%2B%20Serato.%0A%0AEstar%C3%A9%20por%20Marinilla%20y%20el%20Oriente%20antioque%C3%B1o%20en%20esta%20temporada%20y%20me%20encantar%C3%ADa%20que%20escucharan%20mi%20propuesta%20para%20Las%20Vegas%20Sal%C3%B3n%20de%20Eventos%3A%20este%20es%20mi%20EPK%20con%20sets%2C%20rider%20y%20tarifas%20%F0%9F%91%87%0Ahttps%3A//vanegasdj.github.io/epk/%0A%0A%C2%BFMe%20ayudan%20dici%C3%A9ndome%20con%20qui%C3%A9n%20puedo%20hablar%20para%20enviarle%20disponibilidad%20para%20eventos%20o%20noches%20de%20m%C3%BAsica%3F%0A%0AGracias%2C%0AVanegas%20DJ%20%C2%B7%20WhatsApp%20300%20854%203156" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/lasvegaseventos/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="5" data-zone="Marinilla" data-busca="hotel la capilla @capillahotel marinilla hotel · eventos marinilla hotel con espacios para eventos empresariales, celebraciones familiares y servicios institucionales.">
+      <div class="top">
+        <span class="num">5</span>
+        <div class="who">
+          <h2>Hotel La Capilla</h2>
+          <a class="ig" href="https://www.instagram.com/capillahotel/" target="_blank" rel="noopener">@capillahotel</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="5"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Hotel · eventos</span></div>
+      <p class="ubic">Marinilla</p>
+      <p class="nota">Hotel con espacios para eventos empresariales, celebraciones familiares y servicios institucionales.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Hotel La Capilla 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Hotel La Capilla: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/capillahotel" target="_blank" rel="noopener" data-dm="capillahotel">Abrir DM y copiar texto ↗</a>
+        <a class="btn wa" href="https://wa.me/573215623078?text=Hola%2C%20equipo%20de%20Hotel%20La%20Capilla%20%F0%9F%91%8B%0A%0ASoy%20Vanegas%20DJ%2C%20de%20Bello.%20Hago%20sets%20de%20Deep%20House%2C%20Jazz%20House%20y%20Soulful%20House%20para%20fincas%2C%20restaurantes%2C%20eventos%20privados%20y%20rooftops%2C%20con%20cabina%20Pioneer%20DDJ-SR%20%2B%20Serato.%0A%0AEstar%C3%A9%20por%20Marinilla%20y%20el%20Oriente%20antioque%C3%B1o%20en%20esta%20temporada%20y%20me%20encantar%C3%ADa%20que%20escucharan%20mi%20propuesta%20para%20Hotel%20La%20Capilla%3A%20este%20es%20mi%20EPK%20con%20sets%2C%20rider%20y%20tarifas%20%F0%9F%91%87%0Ahttps%3A//vanegasdj.github.io/epk/%0A%0A%C2%BFMe%20ayudan%20dici%C3%A9ndome%20con%20qui%C3%A9n%20puedo%20hablar%20para%20enviarle%20disponibilidad%20para%20eventos%20o%20noches%20de%20m%C3%BAsica%3F%0A%0AGracias%2C%0AVanegas%20DJ%20%C2%B7%20WhatsApp%20300%20854%203156" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/capillahotel/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="6" data-zone="Marinilla" data-busca="piscilago marinilla @piscilagomarinilla marinilla hotel campestre · eventos marinilla piscinas climatizadas, zonas verdes, gastronomía campestre y eventos especiales; música y ambiente familiar.">
+      <div class="top">
+        <span class="num">6</span>
+        <div class="who">
+          <h2>Piscilago Marinilla</h2>
+          <a class="ig" href="https://www.instagram.com/piscilagomarinilla/" target="_blank" rel="noopener">@piscilagomarinilla</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="6"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Hotel campestre · eventos</span></div>
+      <p class="ubic">Marinilla</p>
+      <p class="nota">Piscinas climatizadas, zonas verdes, gastronomía campestre y eventos especiales; música y ambiente familiar.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Piscilago Marinilla 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Piscilago Marinilla: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/piscilagomarinilla" target="_blank" rel="noopener" data-dm="piscilagomarinilla">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/piscilagomarinilla/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="7" data-zone="Marinilla" data-busca="ocaso rooftop gastro-bar @ocasorooftop marinilla rooftop bar / restaurante marinilla (también sede laureles, medellín) rooftop gastro-bar con coctelería, comida y atardeceres; confirmar sede marinilla al escribir.">
+      <div class="top">
+        <span class="num">7</span>
+        <div class="who">
+          <h2>Ocaso Rooftop Gastro-Bar</h2>
+          <a class="ig" href="https://www.instagram.com/ocasorooftop/" target="_blank" rel="noopener">@ocasorooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="7"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Rooftop bar / restaurante</span></div>
+      <p class="ubic">Marinilla (también sede Laureles, Medellín)</p>
+      <p class="nota">Rooftop gastro-bar con coctelería, comida y atardeceres; confirmar sede Marinilla al escribir.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Ocaso Rooftop Gastro-Bar 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Ocaso Rooftop Gastro-Bar: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/ocasorooftop" target="_blank" rel="noopener" data-dm="ocasorooftop">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/ocasorooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="8" data-zone="Marinilla" data-busca="la solana pub @la_solana_pub marinilla pub de cerveza artesanal marinilla pub de cerveza artesanal; buena música, polas y ambiente de noche.">
+      <div class="top">
+        <span class="num">8</span>
+        <div class="who">
+          <h2>La Solana Pub</h2>
+          <a class="ig" href="https://www.instagram.com/la_solana_pub/" target="_blank" rel="noopener">@la_solana_pub</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="8"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Pub de cerveza artesanal</span></div>
+      <p class="ubic">Marinilla</p>
+      <p class="nota">Pub de cerveza artesanal; buena música, polas y ambiente de noche.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de La Solana Pub 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para La Solana Pub: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/la_solana_pub" target="_blank" rel="noopener" data-dm="la_solana_pub">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/la_solana_pub/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="9" data-zone="Marinilla" data-busca="amasenda @amasenda.cocina marinilla restaurante cultural marinilla · parque principal cocina tradicional y amasijos; terraza y música en vivo. tel. público: 305 223 6090.">
+      <div class="top">
+        <span class="num">9</span>
+        <div class="who">
+          <h2>Amasenda</h2>
+          <a class="ig" href="https://www.instagram.com/amasenda.cocina/" target="_blank" rel="noopener">@amasenda.cocina</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="9"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Restaurante cultural</span></div>
+      <p class="ubic">Marinilla · Parque principal</p>
+      <p class="nota">Cocina tradicional y amasijos; terraza y música en vivo. Tel. público: 305 223 6090.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Amasenda 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Amasenda: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/amasenda.cocina" target="_blank" rel="noopener" data-dm="amasenda.cocina">Abrir DM y copiar texto ↗</a>
+        <a class="btn wa" href="https://wa.me/573052236090?text=Hola%2C%20equipo%20de%20Amasenda%20%F0%9F%91%8B%0A%0ASoy%20Vanegas%20DJ%2C%20de%20Bello.%20Hago%20sets%20de%20Deep%20House%2C%20Jazz%20House%20y%20Soulful%20House%20para%20fincas%2C%20restaurantes%2C%20eventos%20privados%20y%20rooftops%2C%20con%20cabina%20Pioneer%20DDJ-SR%20%2B%20Serato.%0A%0AEstar%C3%A9%20por%20Marinilla%20y%20el%20Oriente%20antioque%C3%B1o%20en%20esta%20temporada%20y%20me%20encantar%C3%ADa%20que%20escucharan%20mi%20propuesta%20para%20Amasenda%3A%20este%20es%20mi%20EPK%20con%20sets%2C%20rider%20y%20tarifas%20%F0%9F%91%87%0Ahttps%3A//vanegasdj.github.io/epk/%0A%0A%C2%BFMe%20ayudan%20dici%C3%A9ndome%20con%20qui%C3%A9n%20puedo%20hablar%20para%20enviarle%20disponibilidad%20para%20eventos%20o%20noches%20de%20m%C3%BAsica%3F%0A%0AGracias%2C%0AVanegas%20DJ%20%C2%B7%20WhatsApp%20300%20854%203156" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/amasenda.cocina/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="10" data-zone="Marinilla" data-busca="elemental @restauranteelemental marinilla restaurante marinilla · parque principal restaurante de cocina fresca en el parque de marinilla; espacio para compartir y eventos pequeños.">
+      <div class="top">
+        <span class="num">10</span>
+        <div class="who">
+          <h2>Elemental</h2>
+          <a class="ig" href="https://www.instagram.com/restauranteelemental/" target="_blank" rel="noopener">@restauranteelemental</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="10"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Restaurante</span></div>
+      <p class="ubic">Marinilla · Parque principal</p>
+      <p class="nota">Restaurante de cocina fresca en el parque de Marinilla; espacio para compartir y eventos pequeños.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Elemental 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Elemental: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/restauranteelemental" target="_blank" rel="noopener" data-dm="restauranteelemental">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/restauranteelemental/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="11" data-zone="Marinilla" data-busca="la pastina hacedor @lapastinahacedor marinilla restaurante-bar con música en vivo marinilla · parque principal (cra 31 #30-33) programa música en vivo los sábados; excelente punto para proponer un dj set.">
+      <div class="top">
+        <span class="num">11</span>
+        <div class="who">
+          <h2>La Pastina Hacedor</h2>
+          <a class="ig" href="https://www.instagram.com/lapastinahacedor/" target="_blank" rel="noopener">@lapastinahacedor</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="11"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Restaurante-bar con música en vivo</span></div>
+      <p class="ubic">Marinilla · Parque principal (Cra 31 #30-33)</p>
+      <p class="nota">Programa música en vivo los sábados; excelente punto para proponer un DJ set.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de La Pastina Hacedor 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para La Pastina Hacedor: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/lapastinahacedor" target="_blank" rel="noopener" data-dm="lapastinahacedor">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/lapastinahacedor/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="12" data-zone="Marinilla" data-busca="las parchadas @lasparchadas20 marinilla bar / restaurante marinilla y rionegro abierto todos los días de 5:00 p. m. a 11:00 p. m.; ambiente para música y rumba. whatsapp público: 310 665 3062 (marinilla) / 322 612 1401 (rionegro).">
+      <div class="top">
+        <span class="num">12</span>
+        <div class="who">
+          <h2>Las Parchadas</h2>
+          <a class="ig" href="https://www.instagram.com/lasparchadas20/" target="_blank" rel="noopener">@lasparchadas20</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="12"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Bar / restaurante</span></div>
+      <p class="ubic">Marinilla y Rionegro</p>
+      <p class="nota">Abierto todos los días de 5:00 p. m. a 11:00 p. m.; ambiente para música y rumba. WhatsApp público: 310 665 3062 (Marinilla) / 322 612 1401 (Rionegro).</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Las Parchadas 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Las Parchadas: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/lasparchadas20" target="_blank" rel="noopener" data-dm="lasparchadas20">Abrir DM y copiar texto ↗</a>
+        <a class="btn wa" href="https://wa.me/573106653062?text=Hola%2C%20equipo%20de%20Las%20Parchadas%20%F0%9F%91%8B%0A%0ASoy%20Vanegas%20DJ%2C%20de%20Bello.%20Hago%20sets%20de%20Deep%20House%2C%20Jazz%20House%20y%20Soulful%20House%20para%20fincas%2C%20restaurantes%2C%20eventos%20privados%20y%20rooftops%2C%20con%20cabina%20Pioneer%20DDJ-SR%20%2B%20Serato.%0A%0AEstar%C3%A9%20por%20Marinilla%20y%20el%20Oriente%20antioque%C3%B1o%20en%20esta%20temporada%20y%20me%20encantar%C3%ADa%20que%20escucharan%20mi%20propuesta%20para%20Las%20Parchadas%3A%20este%20es%20mi%20EPK%20con%20sets%2C%20rider%20y%20tarifas%20%F0%9F%91%87%0Ahttps%3A//vanegasdj.github.io/epk/%0A%0A%C2%BFMe%20ayudan%20dici%C3%A9ndome%20con%20qui%C3%A9n%20puedo%20hablar%20para%20enviarle%20disponibilidad%20para%20eventos%20o%20noches%20de%20m%C3%BAsica%3F%0A%0AGracias%2C%0AVanegas%20DJ%20%C2%B7%20WhatsApp%20300%20854%203156" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/lasparchadas20/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="13" data-zone="Marinilla" data-busca="casa floral alojamientos @casafloralalojamientos marinilla cabañas / alojamiento campestre marinilla cabañas con jacuzzi y chimenea; opción para celebraciones pequeñas o escapadas.">
+      <div class="top">
+        <span class="num">13</span>
+        <div class="who">
+          <h2>Casa Floral Alojamientos</h2>
+          <a class="ig" href="https://www.instagram.com/casafloralalojamientos/" target="_blank" rel="noopener">@casafloralalojamientos</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="13"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Cabañas / alojamiento campestre</span></div>
+      <p class="ubic">Marinilla</p>
+      <p class="nota">Cabañas con jacuzzi y chimenea; opción para celebraciones pequeñas o escapadas.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Casa Floral Alojamientos 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Casa Floral Alojamientos: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/casafloralalojamientos" target="_blank" rel="noopener" data-dm="casafloralalojamientos">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/casafloralalojamientos/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="14" data-zone="Marinilla" data-busca="qué chicharrón @quechicharroncol marinilla restaurante / bar marinilla restaurante de chicharrón recién abierto en marinilla (dic. 2026); ambiente nuevo para comidas y eventos.">
+      <div class="top">
+        <span class="num">14</span>
+        <div class="who">
+          <h2>Qué Chicharrón</h2>
+          <a class="ig" href="https://www.instagram.com/quechicharroncol/" target="_blank" rel="noopener">@quechicharroncol</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="14"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Marinilla</span><span class="tag">Restaurante / bar</span></div>
+      <p class="ubic">Marinilla</p>
+      <p class="nota">Restaurante de chicharrón recién abierto en Marinilla (dic. 2026); ambiente nuevo para comidas y eventos.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Qué Chicharrón 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Qué Chicharrón: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/quechicharroncol" target="_blank" rel="noopener" data-dm="quechicharroncol">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/quechicharroncol/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="15" data-zone="Rionegro / San Antonio" data-busca="hacienda charcomanso @hacienda_charcomanso rionegro / san antonio hacienda · eventos rionegro · el tablazo-llanogrande alojamiento, eventos y producciones en la zona exclusiva del oriente. whatsapp público: +57 321 642 7683.">
+      <div class="top">
+        <span class="num">15</span>
+        <div class="who">
+          <h2>Hacienda Charcomanso</h2>
+          <a class="ig" href="https://www.instagram.com/hacienda_charcomanso/" target="_blank" rel="noopener">@hacienda_charcomanso</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="15"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Rionegro / San Antonio</span><span class="tag">Hacienda · eventos</span></div>
+      <p class="ubic">Rionegro · El Tablazo-Llanogrande</p>
+      <p class="nota">Alojamiento, eventos y producciones en la zona exclusiva del Oriente. WhatsApp público: +57 321 642 7683.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Hacienda Charcomanso 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Hacienda Charcomanso: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/hacienda_charcomanso" target="_blank" rel="noopener" data-dm="hacienda_charcomanso">Abrir DM y copiar texto ↗</a>
+        <a class="btn wa" href="https://wa.me/573216427683?text=Hola%2C%20equipo%20de%20Hacienda%20Charcomanso%20%F0%9F%91%8B%0A%0ASoy%20Vanegas%20DJ%2C%20de%20Bello.%20Hago%20sets%20de%20Deep%20House%2C%20Jazz%20House%20y%20Soulful%20House%20para%20fincas%2C%20restaurantes%2C%20eventos%20privados%20y%20rooftops%2C%20con%20cabina%20Pioneer%20DDJ-SR%20%2B%20Serato.%0A%0AEstar%C3%A9%20por%20Marinilla%20y%20el%20Oriente%20antioque%C3%B1o%20en%20esta%20temporada%20y%20me%20encantar%C3%ADa%20que%20escucharan%20mi%20propuesta%20para%20Hacienda%20Charcomanso%3A%20este%20es%20mi%20EPK%20con%20sets%2C%20rider%20y%20tarifas%20%F0%9F%91%87%0Ahttps%3A//vanegasdj.github.io/epk/%0A%0A%C2%BFMe%20ayudan%20dici%C3%A9ndome%20con%20qui%C3%A9n%20puedo%20hablar%20para%20enviarle%20disponibilidad%20para%20eventos%20o%20noches%20de%20m%C3%BAsica%3F%0A%0AGracias%2C%0AVanegas%20DJ%20%C2%B7%20WhatsApp%20300%20854%203156" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/hacienda_charcomanso/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="16" data-zone="Rionegro / San Antonio" data-busca="roca &amp; casona @rocaycasona rionegro / san antonio locación para eventos rionegro · el tablazo locación para eventos y producción; bodas y celebraciones con diseño.">
+      <div class="top">
+        <span class="num">16</span>
+        <div class="who">
+          <h2>Roca &amp; Casona</h2>
+          <a class="ig" href="https://www.instagram.com/rocaycasona/" target="_blank" rel="noopener">@rocaycasona</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="16"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Rionegro / San Antonio</span><span class="tag">Locación para eventos</span></div>
+      <p class="ubic">Rionegro · El Tablazo</p>
+      <p class="nota">Locación para eventos y producción; bodas y celebraciones con diseño.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Roca &amp; Casona 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Roca &amp; Casona: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/rocaycasona" target="_blank" rel="noopener" data-dm="rocaycasona">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/rocaycasona/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="17" data-zone="Rionegro / San Antonio" data-busca="aqua refugio @aquarefugio rionegro / san antonio casa de eventos / restaurante campestre rionegro piscinas de agua natural, restaurante campestre, cabañas y camping; celebraciones y planes de día.">
+      <div class="top">
+        <span class="num">17</span>
+        <div class="who">
+          <h2>Aqua Refugio</h2>
+          <a class="ig" href="https://www.instagram.com/aquarefugio/" target="_blank" rel="noopener">@aquarefugio</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="17"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Rionegro / San Antonio</span><span class="tag">Casa de eventos / restaurante campestre</span></div>
+      <p class="ubic">Rionegro</p>
+      <p class="nota">Piscinas de agua natural, restaurante campestre, cabañas y camping; celebraciones y planes de día.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Aqua Refugio 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Aqua Refugio: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/aquarefugio" target="_blank" rel="noopener" data-dm="aquarefugio">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/aquarefugio/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="18" data-zone="Rionegro / San Antonio" data-busca="finca la zarzuela @fincalazarzuelaa rionegro / san antonio finca de eventos rionegro · a 5 min del aeropuerto matrimonios, fiestas empresariales y estadías por días.">
+      <div class="top">
+        <span class="num">18</span>
+        <div class="who">
+          <h2>Finca La Zarzuela</h2>
+          <a class="ig" href="https://www.instagram.com/fincalazarzuelaa/" target="_blank" rel="noopener">@fincalazarzuelaa</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="18"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Rionegro / San Antonio</span><span class="tag">Finca de eventos</span></div>
+      <p class="ubic">Rionegro · a 5 min del aeropuerto</p>
+      <p class="nota">Matrimonios, fiestas empresariales y estadías por días.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Finca La Zarzuela 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Finca La Zarzuela: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/fincalazarzuelaa" target="_blank" rel="noopener" data-dm="fincalazarzuelaa">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/fincalazarzuelaa/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="19" data-zone="Rionegro / San Antonio" data-busca="casa flora vivarium @casafloravivero rionegro / san antonio casa de eventos / restaurante rionegro · vía san nicolás-la ceja, sector cabeceras eventos, celebraciones y activaciones de marca con catering y jardines. reservas: 301 435 3101.">
+      <div class="top">
+        <span class="num">19</span>
+        <div class="who">
+          <h2>Casa Flora Vivarium</h2>
+          <a class="ig" href="https://www.instagram.com/casafloravivero/" target="_blank" rel="noopener">@casafloravivero</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="19"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Rionegro / San Antonio</span><span class="tag">Casa de eventos / restaurante</span></div>
+      <p class="ubic">Rionegro · Vía San Nicolás-La Ceja, sector Cabeceras</p>
+      <p class="nota">Eventos, celebraciones y activaciones de marca con catering y jardines. Reservas: 301 435 3101.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Casa Flora Vivarium 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Casa Flora Vivarium: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/casafloravivero" target="_blank" rel="noopener" data-dm="casafloravivero">Abrir DM y copiar texto ↗</a>
+        <a class="btn wa" href="https://wa.me/573014353101?text=Hola%2C%20equipo%20de%20Casa%20Flora%20Vivarium%20%F0%9F%91%8B%0A%0ASoy%20Vanegas%20DJ%2C%20de%20Bello.%20Hago%20sets%20de%20Deep%20House%2C%20Jazz%20House%20y%20Soulful%20House%20para%20fincas%2C%20restaurantes%2C%20eventos%20privados%20y%20rooftops%2C%20con%20cabina%20Pioneer%20DDJ-SR%20%2B%20Serato.%0A%0AEstar%C3%A9%20por%20Marinilla%20y%20el%20Oriente%20antioque%C3%B1o%20en%20esta%20temporada%20y%20me%20encantar%C3%ADa%20que%20escucharan%20mi%20propuesta%20para%20Casa%20Flora%20Vivarium%3A%20este%20es%20mi%20EPK%20con%20sets%2C%20rider%20y%20tarifas%20%F0%9F%91%87%0Ahttps%3A//vanegasdj.github.io/epk/%0A%0A%C2%BFMe%20ayudan%20dici%C3%A9ndome%20con%20qui%C3%A9n%20puedo%20hablar%20para%20enviarle%20disponibilidad%20para%20eventos%20o%20noches%20de%20m%C3%BAsica%3F%0A%0AGracias%2C%0AVanegas%20DJ%20%C2%B7%20WhatsApp%20300%20854%203156" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/casafloravivero/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="20" data-zone="Rionegro / San Antonio" data-busca="casa león rooftop @casaleonrooftop rionegro / san antonio rooftop &amp; gastrobar san antonio de pereira, rionegro · cra 55a #22-11 rooftop con coctelería y gastronomía; ideal para atardeceres y sesiones de deep/soulful.">
+      <div class="top">
+        <span class="num">20</span>
+        <div class="who">
+          <h2>Casa León Rooftop</h2>
+          <a class="ig" href="https://www.instagram.com/casaleonrooftop/" target="_blank" rel="noopener">@casaleonrooftop</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="20"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Rionegro / San Antonio</span><span class="tag">Rooftop &amp; gastrobar</span></div>
+      <p class="ubic">San Antonio de Pereira, Rionegro · Cra 55A #22-11</p>
+      <p class="nota">Rooftop con coctelería y gastronomía; ideal para atardeceres y sesiones de deep/soulful.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Casa León Rooftop 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Casa León Rooftop: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/casaleonrooftop" target="_blank" rel="noopener" data-dm="casaleonrooftop">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/casaleonrooftop/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="21" data-zone="Rionegro / San Antonio" data-busca="zelavi restaurante @zelavi__ rionegro / san antonio restaurante gastrobar rionegro · vía al aeropuerto gastronomía y música en vivo; booking público: +57 322 539 2202.">
+      <div class="top">
+        <span class="num">21</span>
+        <div class="who">
+          <h2>Zelavi Restaurante</h2>
+          <a class="ig" href="https://www.instagram.com/zelavi__/" target="_blank" rel="noopener">@zelavi__</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="21"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Rionegro / San Antonio</span><span class="tag">Restaurante gastrobar</span></div>
+      <p class="ubic">Rionegro · Vía al aeropuerto</p>
+      <p class="nota">Gastronomía y música en vivo; booking público: +57 322 539 2202.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Zelavi Restaurante 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Zelavi Restaurante: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/zelavi__" target="_blank" rel="noopener" data-dm="zelavi__">Abrir DM y copiar texto ↗</a>
+        <a class="btn wa" href="https://wa.me/573225392202?text=Hola%2C%20equipo%20de%20Zelavi%20Restaurante%20%F0%9F%91%8B%0A%0ASoy%20Vanegas%20DJ%2C%20de%20Bello.%20Hago%20sets%20de%20Deep%20House%2C%20Jazz%20House%20y%20Soulful%20House%20para%20fincas%2C%20restaurantes%2C%20eventos%20privados%20y%20rooftops%2C%20con%20cabina%20Pioneer%20DDJ-SR%20%2B%20Serato.%0A%0AEstar%C3%A9%20por%20Marinilla%20y%20el%20Oriente%20antioque%C3%B1o%20en%20esta%20temporada%20y%20me%20encantar%C3%ADa%20que%20escucharan%20mi%20propuesta%20para%20Zelavi%20Restaurante%3A%20este%20es%20mi%20EPK%20con%20sets%2C%20rider%20y%20tarifas%20%F0%9F%91%87%0Ahttps%3A//vanegasdj.github.io/epk/%0A%0A%C2%BFMe%20ayudan%20dici%C3%A9ndome%20con%20qui%C3%A9n%20puedo%20hablar%20para%20enviarle%20disponibilidad%20para%20eventos%20o%20noches%20de%20m%C3%BAsica%3F%0A%0AGracias%2C%0AVanegas%20DJ%20%C2%B7%20WhatsApp%20300%20854%203156" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/zelavi__/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="22" data-zone="Rionegro / San Antonio" data-busca="mamasita medallo @mamasitamedallo rionegro / san antonio restaurante bar rionegro · glorieta aeropuerto jmc restaurante bar con música en vivo y buen ambiente.">
+      <div class="top">
+        <span class="num">22</span>
+        <div class="who">
+          <h2>Mamasita Medallo</h2>
+          <a class="ig" href="https://www.instagram.com/mamasitamedallo/" target="_blank" rel="noopener">@mamasitamedallo</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="22"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Rionegro / San Antonio</span><span class="tag">Restaurante bar</span></div>
+      <p class="ubic">Rionegro · Glorieta Aeropuerto JMC</p>
+      <p class="nota">Restaurante bar con música en vivo y buen ambiente.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Mamasita Medallo 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Mamasita Medallo: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/mamasitamedallo" target="_blank" rel="noopener" data-dm="mamasitamedallo">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/mamasitamedallo/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="23" data-zone="Rionegro / San Antonio" data-busca="el patio de san antonio @elpatiodesanantonio rionegro / san antonio mercado gastronómico san antonio de pereira, rionegro · cra 55a #22-24 mercado gastronómico con música en vivo. teléfonos públicos: 321 847 2613 / 604 531 2414.">
+      <div class="top">
+        <span class="num">23</span>
+        <div class="who">
+          <h2>El Patio de San Antonio</h2>
+          <a class="ig" href="https://www.instagram.com/elpatiodesanantonio/" target="_blank" rel="noopener">@elpatiodesanantonio</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="23"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">Rionegro / San Antonio</span><span class="tag">Mercado gastronómico</span></div>
+      <p class="ubic">San Antonio de Pereira, Rionegro · Cra 55A #22-24</p>
+      <p class="nota">Mercado gastronómico con música en vivo. Teléfonos públicos: 321 847 2613 / 604 531 2414.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de El Patio de San Antonio 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para El Patio de San Antonio: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/elpatiodesanantonio" target="_blank" rel="noopener" data-dm="elpatiodesanantonio">Abrir DM y copiar texto ↗</a>
+        <a class="btn wa" href="https://wa.me/573218472613?text=Hola%2C%20equipo%20de%20El%20Patio%20de%20San%20Antonio%20%F0%9F%91%8B%0A%0ASoy%20Vanegas%20DJ%2C%20de%20Bello.%20Hago%20sets%20de%20Deep%20House%2C%20Jazz%20House%20y%20Soulful%20House%20para%20fincas%2C%20restaurantes%2C%20eventos%20privados%20y%20rooftops%2C%20con%20cabina%20Pioneer%20DDJ-SR%20%2B%20Serato.%0A%0AEstar%C3%A9%20por%20Marinilla%20y%20el%20Oriente%20antioque%C3%B1o%20en%20esta%20temporada%20y%20me%20encantar%C3%ADa%20que%20escucharan%20mi%20propuesta%20para%20El%20Patio%20de%20San%20Antonio%3A%20este%20es%20mi%20EPK%20con%20sets%2C%20rider%20y%20tarifas%20%F0%9F%91%87%0Ahttps%3A//vanegasdj.github.io/epk/%0A%0A%C2%BFMe%20ayudan%20dici%C3%A9ndome%20con%20qui%C3%A9n%20puedo%20hablar%20para%20enviarle%20disponibilidad%20para%20eventos%20o%20noches%20de%20m%C3%BAsica%3F%0A%0AGracias%2C%0AVanegas%20DJ%20%C2%B7%20WhatsApp%20300%20854%203156" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/elpatiodesanantonio/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="24" data-zone="La Ceja / Guarne / Santuario / Carmen" data-busca="yerbabuena eventos @yerbabuena_eventos la ceja / guarne / santuario / carmen locación campestre para eventos la ceja · a 19 km de medellín locación para bodas y eventos campestres; cotización por dm.">
+      <div class="top">
+        <span class="num">24</span>
+        <div class="who">
+          <h2>Yerbabuena Eventos</h2>
+          <a class="ig" href="https://www.instagram.com/yerbabuena_eventos/" target="_blank" rel="noopener">@yerbabuena_eventos</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="24"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">La Ceja / Guarne / Santuario / Carmen</span><span class="tag">Locación campestre para eventos</span></div>
+      <p class="ubic">La Ceja · a 19 km de Medellín</p>
+      <p class="nota">Locación para bodas y eventos campestres; cotización por DM.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Yerbabuena Eventos 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Yerbabuena Eventos: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/yerbabuena_eventos" target="_blank" rel="noopener" data-dm="yerbabuena_eventos">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/yerbabuena_eventos/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="25" data-zone="La Ceja / Guarne / Santuario / Carmen" data-busca="eventos portal de las flores @eventoselportaldelasflores la ceja / guarne / santuario / carmen finca de eventos la ceja bodas, aniversarios, quinceañeras y alquiler de menaje.">
+      <div class="top">
+        <span class="num">25</span>
+        <div class="who">
+          <h2>Eventos Portal de Las Flores</h2>
+          <a class="ig" href="https://www.instagram.com/eventoselportaldelasflores/" target="_blank" rel="noopener">@eventoselportaldelasflores</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="25"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">La Ceja / Guarne / Santuario / Carmen</span><span class="tag">Finca de eventos</span></div>
+      <p class="ubic">La Ceja</p>
+      <p class="nota">Bodas, aniversarios, quinceañeras y alquiler de menaje.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Eventos Portal de Las Flores 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Eventos Portal de Las Flores: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/eventoselportaldelasflores" target="_blank" rel="noopener" data-dm="eventoselportaldelasflores">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/eventoselportaldelasflores/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="26" data-zone="La Ceja / Guarne / Santuario / Carmen" data-busca="montana centro de eventos @montanaceventos la ceja / guarne / santuario / carmen centro de eventos guarne (sede cristales) y copacabana (sede los cardos) eventos sociales y corporativos; sedes campestres en el oriente.">
+      <div class="top">
+        <span class="num">26</span>
+        <div class="who">
+          <h2>Montana Centro de Eventos</h2>
+          <a class="ig" href="https://www.instagram.com/montanaceventos/" target="_blank" rel="noopener">@montanaceventos</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="26"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">La Ceja / Guarne / Santuario / Carmen</span><span class="tag">Centro de eventos</span></div>
+      <p class="ubic">Guarne (sede Cristales) y Copacabana (sede Los Cardos)</p>
+      <p class="nota">Eventos sociales y corporativos; sedes campestres en el Oriente.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Montana Centro de Eventos 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Montana Centro de Eventos: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/montanaceventos" target="_blank" rel="noopener" data-dm="montanaceventos">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/montanaceventos/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="27" data-zone="La Ceja / Guarne / Santuario / Carmen" data-busca="villa esperanza @villaesperanzaeventos la ceja / guarne / santuario / carmen finca de eventos guarne · vereda la charanga, vía yolombal km 3 jardines amplios y salones elegantes para eventos.">
+      <div class="top">
+        <span class="num">27</span>
+        <div class="who">
+          <h2>Villa Esperanza</h2>
+          <a class="ig" href="https://www.instagram.com/villaesperanzaeventos/" target="_blank" rel="noopener">@villaesperanzaeventos</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="27"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">La Ceja / Guarne / Santuario / Carmen</span><span class="tag">Finca de eventos</span></div>
+      <p class="ubic">Guarne · Vereda La Charanga, Vía Yolombal Km 3</p>
+      <p class="nota">Jardines amplios y salones elegantes para eventos.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Villa Esperanza 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Villa Esperanza: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/villaesperanzaeventos" target="_blank" rel="noopener" data-dm="villaesperanzaeventos">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/villaesperanzaeventos/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="28" data-zone="La Ceja / Guarne / Santuario / Carmen" data-busca="bendito campestre @bendito.campestre la ceja / guarne / santuario / carmen centro de eventos / parrilla el santuario · vereda pantanillo, finca 16 centro de eventos con cortes y parrilla. reservas: 311 730 3242.">
+      <div class="top">
+        <span class="num">28</span>
+        <div class="who">
+          <h2>Bendito Campestre</h2>
+          <a class="ig" href="https://www.instagram.com/bendito.campestre/" target="_blank" rel="noopener">@bendito.campestre</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="28"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">La Ceja / Guarne / Santuario / Carmen</span><span class="tag">Centro de eventos / parrilla</span></div>
+      <p class="ubic">El Santuario · Vereda Pantanillo, finca 16</p>
+      <p class="nota">Centro de eventos con cortes y parrilla. Reservas: 311 730 3242.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Bendito Campestre 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Bendito Campestre: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/bendito.campestre" target="_blank" rel="noopener" data-dm="bendito.campestre">Abrir DM y copiar texto ↗</a>
+        <a class="btn wa" href="https://wa.me/573117303242?text=Hola%2C%20equipo%20de%20Bendito%20Campestre%20%F0%9F%91%8B%0A%0ASoy%20Vanegas%20DJ%2C%20de%20Bello.%20Hago%20sets%20de%20Deep%20House%2C%20Jazz%20House%20y%20Soulful%20House%20para%20fincas%2C%20restaurantes%2C%20eventos%20privados%20y%20rooftops%2C%20con%20cabina%20Pioneer%20DDJ-SR%20%2B%20Serato.%0A%0AEstar%C3%A9%20por%20Marinilla%20y%20el%20Oriente%20antioque%C3%B1o%20en%20esta%20temporada%20y%20me%20encantar%C3%ADa%20que%20escucharan%20mi%20propuesta%20para%20Bendito%20Campestre%3A%20este%20es%20mi%20EPK%20con%20sets%2C%20rider%20y%20tarifas%20%F0%9F%91%87%0Ahttps%3A//vanegasdj.github.io/epk/%0A%0A%C2%BFMe%20ayudan%20dici%C3%A9ndome%20con%20qui%C3%A9n%20puedo%20hablar%20para%20enviarle%20disponibilidad%20para%20eventos%20o%20noches%20de%20m%C3%BAsica%3F%0A%0AGracias%2C%0AVanegas%20DJ%20%C2%B7%20WhatsApp%20300%20854%203156" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/bendito.campestre/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="29" data-zone="La Ceja / Guarne / Santuario / Carmen" data-busca="finca villa natalia @finca_villa.natalia la ceja / guarne / santuario / carmen salón de eventos el carmen de viboral bodas, grados, xv años y eventos familiares. whatsapp público: 312 871 7889.">
+      <div class="top">
+        <span class="num">29</span>
+        <div class="who">
+          <h2>Finca Villa Natalia</h2>
+          <a class="ig" href="https://www.instagram.com/finca_villa.natalia/" target="_blank" rel="noopener">@finca_villa.natalia</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="29"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">La Ceja / Guarne / Santuario / Carmen</span><span class="tag">Salón de eventos</span></div>
+      <p class="ubic">El Carmen de Viboral</p>
+      <p class="nota">Bodas, grados, XV años y eventos familiares. WhatsApp público: 312 871 7889.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Finca Villa Natalia 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Finca Villa Natalia: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/finca_villa.natalia" target="_blank" rel="noopener" data-dm="finca_villa.natalia">Abrir DM y copiar texto ↗</a>
+        <a class="btn wa" href="https://wa.me/573128717889?text=Hola%2C%20equipo%20de%20Finca%20Villa%20Natalia%20%F0%9F%91%8B%0A%0ASoy%20Vanegas%20DJ%2C%20de%20Bello.%20Hago%20sets%20de%20Deep%20House%2C%20Jazz%20House%20y%20Soulful%20House%20para%20fincas%2C%20restaurantes%2C%20eventos%20privados%20y%20rooftops%2C%20con%20cabina%20Pioneer%20DDJ-SR%20%2B%20Serato.%0A%0AEstar%C3%A9%20por%20Marinilla%20y%20el%20Oriente%20antioque%C3%B1o%20en%20esta%20temporada%20y%20me%20encantar%C3%ADa%20que%20escucharan%20mi%20propuesta%20para%20Finca%20Villa%20Natalia%3A%20este%20es%20mi%20EPK%20con%20sets%2C%20rider%20y%20tarifas%20%F0%9F%91%87%0Ahttps%3A//vanegasdj.github.io/epk/%0A%0A%C2%BFMe%20ayudan%20dici%C3%A9ndome%20con%20qui%C3%A9n%20puedo%20hablar%20para%20enviarle%20disponibilidad%20para%20eventos%20o%20noches%20de%20m%C3%BAsica%3F%0A%0AGracias%2C%0AVanegas%20DJ%20%C2%B7%20WhatsApp%20300%20854%203156" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/finca_villa.natalia/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="30" data-zone="La Ceja / Guarne / Santuario / Carmen" data-busca="finca las dos palmas @fincalasdospalmas la ceja / guarne / santuario / carmen finca de eventos y hospedaje el carmen de viboral eventos sociales y hospedaje en un entorno campestre.">
+      <div class="top">
+        <span class="num">30</span>
+        <div class="who">
+          <h2>Finca Las Dos Palmas</h2>
+          <a class="ig" href="https://www.instagram.com/fincalasdospalmas/" target="_blank" rel="noopener">@fincalasdospalmas</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="30"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">La Ceja / Guarne / Santuario / Carmen</span><span class="tag">Finca de eventos y hospedaje</span></div>
+      <p class="ubic">El Carmen de Viboral</p>
+      <p class="nota">Eventos sociales y hospedaje en un entorno campestre.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Finca Las Dos Palmas 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Finca Las Dos Palmas: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/fincalasdospalmas" target="_blank" rel="noopener" data-dm="fincalasdospalmas">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/fincalasdospalmas/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+    <article class="card" data-n="31" data-zone="La Ceja / Guarne / Santuario / Carmen" data-busca="alfahar hotel @alfaharhotel la ceja / guarne / santuario / carmen hotel · eventos el carmen de viboral hotel con espacios para eventos corporativos y celebraciones.">
+      <div class="top">
+        <span class="num">31</span>
+        <div class="who">
+          <h2>Alfahar Hotel</h2>
+          <a class="ig" href="https://www.instagram.com/alfaharhotel/" target="_blank" rel="noopener">@alfaharhotel</a>
+        </div>
+        <label class="done"><input type="checkbox" data-check="31"> Enviado</label>
+      </div>
+      <div class="meta"><span class="tag">La Ceja / Guarne / Santuario / Carmen</span><span class="tag">Hotel · eventos</span></div>
+      <p class="ubic">El Carmen de Viboral</p>
+      <p class="nota">Hotel con espacios para eventos corporativos y celebraciones.</p>
+      <details class="msg-wrap"><summary>Ver mensaje</summary><p class="msg">Hola, equipo de Alfahar Hotel 👋
+
+Soy Vanegas DJ, de Bello. Hago sets de Deep House, Jazz House y Soulful House para fincas, restaurantes, eventos privados y rooftops, con cabina Pioneer DDJ-SR + Serato.
+
+Estaré por Marinilla y el Oriente antioqueño en esta temporada y me encantaría que escucharan mi propuesta para Alfahar Hotel: este es mi EPK con sets, rider y tarifas 👇
+https://vanegasdj.github.io/epk/
+
+¿Me ayudan diciéndome con quién puedo hablar para enviarle disponibilidad para eventos o noches de música?
+
+Gracias,
+Vanegas DJ · WhatsApp 300 854 3156</p></details>
+      <div class="acciones">
+        <a class="btn dm" href="https://ig.me/m/alfaharhotel" target="_blank" rel="noopener" data-dm="alfaharhotel">Abrir DM y copiar texto ↗</a>
+        
+        <button class="btn copy" type="button">Copiar mensaje</button>
+        <a class="btn ghost" href="https://www.instagram.com/alfaharhotel/" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+    </article>
+</main>
+<footer>Progreso guardado en este navegador · Hecho para Vanegas DJ · 2026</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var clave="vanegas_dj_oriente_enviados_v1";
+  var estado={};
+  try { estado=JSON.parse(localStorage.getItem(clave)||"{}"); } catch(e) {}
+  var cards=Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var toastEl=document.getElementById("toast"); var toastTimer=null;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ toastEl.classList.remove("show"); }, 4200); }
+  function pinta(){
+    var hechos=0;
+    cards.forEach(function(c){
+      var n=c.dataset.n; var listo=!!estado[n];
+      c.classList.toggle("enviado",listo);
+      var cb=c.querySelector("input[data-check]"); if(cb) cb.checked=listo;
+      if(listo) hechos++;
+    });
+    document.getElementById("prog").textContent="Enviados "+hechos+" de "+cards.length;
+  }
+  function guarda(){ try { localStorage.setItem(clave,JSON.stringify(estado)); } catch(e) {} pinta(); }
+  function fallback(txt){
+    var ta=document.createElement("textarea"); ta.value=txt; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.top="-1000px"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,ta.value.length);
+    var ok=false; try { ok=document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  function copiar(txt, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); }, function(){ cb(fallback(txt)); });
+    } else { cb(fallback(txt)); }
+  }
+  cards.forEach(function(c){
+    c.querySelector("input[data-check]").addEventListener("change",function(ev){ estado[c.dataset.n]=ev.target.checked; guarda(); });
+    function msgDe(){ return c.querySelector(".msg").textContent; }
+    c.querySelector(".btn.copy").addEventListener("click", function(){
+      copiar(msgDe(), function(ok){ toast(ok ? "Mensaje copiado." : "No se pudo copiar: abre «Ver mensaje» y cópialo manualmente."); });
+    });
+    var dm=c.querySelector(".btn.dm");
+    if(dm) dm.addEventListener("click", function(){
+      copiar(msgDe(), function(ok){ toast(ok ? "Texto copiado. En Instagram mantén pulsado el chat y elige Pegar." : "Abre «Ver mensaje», copia el texto y pégalo en el chat."); });
+    });
+  });
+  var buscar=document.getElementById("buscar"), zona=document.getElementById("zona"), ocultar=document.getElementById("ocultarEnv");
+  function filtra(){
+    var q=buscar.value.trim().toLowerCase(); var z=zona.value; var o=ocultar.checked;
+    cards.forEach(function(c){
+      var va=(!q || c.dataset.busca.indexOf(q)!==-1) && (!z || c.dataset.zone===z) && !(o && estado[c.dataset.n]);
+      c.style.display=va ? "" : "none";
+    });
+  }
+  buscar.addEventListener("input",filtra); zona.addEventListener("change",filtra); ocultar.addEventListener("change",filtra);
+  pinta();
+})();
+</script>
+</body>
+</html>
