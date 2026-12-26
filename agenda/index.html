@@ -141,7 +141,7 @@
     <div>
       <span class="eyebrow">Deep House · Jazz House · Soulful House</span>
       <h1>Agenda tu fecha.<br><em>Construyamos la noche.</em></h1>
-      <p class="lead">Cuéntame de tu evento en menos de un minuto. Reviso disponibilidad y te confirmo por WhatsApp. Cabina propia (DDJ-SR + Serato) · Medellín, Bello y Oriente antioqueño.</p>
+      <p class="lead">Cuéntame de tu evento en menos de un minuto. Reviso disponibilidad y te confirmo por WhatsApp. Cabina propia (DDJ-SR + Serato) · Medellín, Bello y Oriente antioqueño. Para separar la fecha se pide un anticipo del 50%.</p>
       <div class="chips" aria-label="Tipos de evento">
         <span class="tag">Matrimonios</span><span class="tag">Rooftops y bares</span><span class="tag">Eventos privados</span><span class="tag">Hoteles y salones</span><span class="tag">Atardeceres</span>
       </div>
@@ -160,7 +160,7 @@
         <div id="quick" class="quick"></div>
         <div id="input-area" class="input-row"></div>
         <div id="error" class="error" role="alert"></div>
-        <div class="hint">Al finalizar se abrirá WhatsApp con tu solicitud escrita. Tus datos solo se usan para responderte.</div>
+        <div class="hint">Al finalizar se abrirá WhatsApp con tu solicitud escrita. Tus datos solo se usan para responderte. Para separar la fecha se pide un anticipo del 50%.</div>
       </div>
     </section>
 
@@ -175,6 +175,7 @@
           <div class="feature"><span class="dot">♪</span><span>Sets de Deep House, Jazz House y Soulful House según el formato de tu evento.</span></div>
           <div class="feature"><span class="dot">◈</span><span>Cabina propia: DDJ-SR + Serato, lista para montar en salones, terrazas o rooftops.</span></div>
           <div class="feature"><span class="dot">✓</span><span>Me adapto a la hora, el espacio y el público. Coordinación previa del montaje.</span></div>
+          <div class="feature"><span class="dot">%</span><span>Reserva: anticipo del 50% para separar la fecha. Datos de pago (Bancolombia) por WhatsApp al confirmar disponibilidad.</span></div>
         </div>
         <div class="contact-strip">
           <a href="https://vanegasdj.github.io/epk/" target="_blank" rel="noopener">→ Ver EPK con sets y rider</a>
@@ -397,6 +398,7 @@
     msg += `• Nombre: ${d.name || '-'}\n`;
     if(d.notes) msg += `• Notas: ${d.notes}\n`;
     if(REF) msg += `• Ref: ${REF}\n`;
+    msg += '• Anticipo: 50% para separar la fecha (datos de pago por WhatsApp)\n';
     msg += '\n¿Me confirmas disponibilidad y valores? Gracias 🙏';
     return msg;
   }
@@ -423,6 +425,7 @@
       box.className = 'summary-box';
       const rows = summaryRows();
       if(state.data.notes) rows.push(['Notas', state.data.notes]);
+      rows.push(['Anticipo', '50% para separar la fecha']);
       box.innerHTML = rows.map(([k,v])=>`<div class="row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('');
       log.appendChild(box);
       const actions = document.createElement('div');
@@ -437,7 +440,7 @@
       actions.appendChild(send); actions.appendChild(call); actions.appendChild(again);
       log.appendChild(actions);
       const note = document.createElement('div');
-      note.className='hint'; note.textContent='Se abrirá WhatsApp con el mensaje listo para enviar. Si no se abre, escríbeme al 300 854 3156. También puedes agendar una llamada de cotización de 15 minutos.';
+      note.className='hint'; note.textContent='Se abrirá WhatsApp con el mensaje listo para enviar. Si no se abre, escríbeme al 300 854 3156. Recuerda: para separar la fecha se pide un anticipo del 50%. También puedes agendar una llamada de cotización de 15 minutos.';
       log.appendChild(note);
       scrollBottom();
       // Also show quick direct link for mobile fallback
