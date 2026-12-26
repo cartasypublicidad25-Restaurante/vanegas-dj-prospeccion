@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda tu fecha — Vanegas DJ | El anfitrión del atardecer</title>
+<meta name="description" content="Solicita la fecha de tu evento con Vanegas DJ: Deep House, Jazz House y Soulful House para matrimonios, rooftop, hoteles y eventos privados en Medellín, Bello y el Oriente antioqueño.">
+<meta property="og:title" content="Agenda tu fecha — Vanegas DJ">
+<meta property="og:description" content="Cuéntame de tu evento y te confirmo disponibilidad por WhatsApp.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0b0a10; --panel:#14121b; --panel-2:#1a1724; --line:rgba(255,255,255,.10);
+    --text:#f7f1e8; --muted:#a9a2b8; --gold:#ffb45e; --coral:#ff6b57; --violet:#9a7bff; --green:#58d68d;
+    --radius:22px; --shadow:0 24px 70px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;overflow-x:hidden;background:
+    radial-gradient(900px 600px at 85% -10%, rgba(255,180,94,.20), transparent 60%),
+    radial-gradient(700px 500px at 0% 20%, rgba(154,123,255,.13), transparent 65%),
+    linear-gradient(180deg,#0b0a10 0%,#0d0b13 55%,#0a090f 100%)}
+  a{color:inherit}
+  .wrap{width:min(1120px,calc(100% - 36px));margin:0 auto}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0 8px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand svg{width:42px;height:42px;flex:none}
+  .brand b{display:block;font-size:15px;letter-spacing:.16em;font-weight:800}
+  .brand span{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+  .top-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:12.5px;color:var(--text);background:rgba(255,255,255,.03);transition:.2s}
+  .pill:hover{border-color:rgba(255,180,94,.6);background:rgba(255,180,94,.08)}
+  .hero{padding:34px 0 20px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:end}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,180,94,.35);background:rgba(255,180,94,.08);color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.03em;margin:16px 0 12px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:16px;line-height:1.6;max-width:60ch;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .tag{font-size:12px;padding:7px 11px;border-radius:999px;border:1px dashed rgba(255,255,255,.16);color:#d8d1e3}
+  .main-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start;padding:14px 0 40px}
+  .card{background:linear-gradient(180deg,rgba(26,23,36,.96),rgba(17,15,24,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  /* chat */
+  .chat-card{overflow:hidden;display:flex;flex-direction:column;min-height:560px}
+  .chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--coral));color:#1a1020;font-weight:900;font-size:16px;flex:none}
+  .chat-head b{display:block;font-size:14px}
+  .chat-head small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .online{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;color:#d9d3e3;white-space:nowrap}
+  .online i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(88,214,141,.12);display:block}
+  .chat-log{flex:1;overflow-y:auto;padding:20px 16px 6px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;max-height:560px}
+  .msg{max-width:86%;padding:12px 14px;border-radius:16px;font-size:14px;line-height:1.48;white-space:pre-wrap;word-wrap:break-word;animation:pop .22s ease both}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .msg.bot{align-self:flex-start;background:#221e2f;border:1px solid rgba(255,255,255,.06);border-bottom-left-radius:5px}
+  .msg.user{align-self:flex-end;background:linear-gradient(135deg,rgba(255,180,94,.95),rgba(255,107,87,.94));color:#1b1020;font-weight:600;border-bottom-right-radius:5px}
+  .msg.typing{display:inline-flex;gap:5px;align-items:center;width:auto;padding:13px 16px}
+  .msg.typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite ease-in-out}
+  .msg.typing span:nth-child(2){animation-delay:.15s}
+  .msg.typing span:nth-child(3){animation-delay:.3s}
+  @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+  .composer{border-top:1px solid var(--line);padding:14px 16px 16px;background:rgba(255,255,255,.02)}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .quick:empty{display:none}
+  .chip{cursor:pointer;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:13px;padding:9px 13px;border-radius:999px;transition:.18s}
+  .chip:hover{border-color:rgba(255,180,94,.75);background:rgba(255,180,94,.1);transform:translateY(-1px)}
+  .input-row{display:flex;gap:8px}
+  .input-row input[type="text"],.input-row input[type="date"],.input-row input[type="time"],.input-row select,.input-row input[type="number"]{flex:1;min-width:0;background:#0e0c15;border:1px solid rgba(255,255,255,.14);border-radius:12px;color:var(--text);padding:12px 13px;font:inherit;font-size:14px;outline:none}
+  .input-row input:focus,.input-row select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,180,94,.12)}
+  .btn{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:800;font-size:13.5px;letter-spacing:.01em;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .btn.primary{background:linear-gradient(135deg,var(--gold),var(--coral));color:#1b1020}
+  .btn.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .btn.ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:rgba(255,255,255,.3)}
+  .btn.small{padding:9px 12px;font-size:12.5px;border-radius:10px}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.45}
+  .error{color:#ff8d8d;font-size:12px;margin-top:7px;min-height:16px}
+  .summary-box{margin-top:6px;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.025);font-size:13px}
+  .summary-box .row{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .summary-box .row:last-child{border-bottom:0}
+  .summary-box .k{color:var(--muted)}
+  .summary-box .v{text-align:right;font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  /* sidebar */
+  .side{display:flex;flex-direction:column;gap:18px}
+  .side-card{padding:20px}
+  .side-card h3{margin:0 0 10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-size:11.5px}
+  .side-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+  .features{display:grid;gap:10px;margin-top:14px}
+  .feature{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45}
+  .feature .dot{width:24px;height:24px;border-radius:8px;background:rgba(255,180,94,.12);display:grid;place-items:center;flex:none;color:var(--gold);font-size:13px}
+  .live-summary{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  .live-summary li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding-bottom:7px;border-bottom:1px dashed rgba(255,255,255,.08)}
+  .live-summary li:last-child{border-bottom:0}
+  .live-summary .k{color:var(--muted)}
+  .live-summary .v{text-align:right;font-weight:600;max-width:64%}
+  .empty{color:rgba(169,162,184,.7);font-size:12.5px}
+  .contact-strip{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .contact-strip a{font-size:13px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px}
+  .contact-strip a:hover{color:var(--gold)}
+  /* business banner */
+  .business{margin:6px 0 34px;padding:22px;border-radius:var(--radius);border:1px solid rgba(154,123,255,.24);background:linear-gradient(135deg,rgba(154,123,255,.12),rgba(255,180,94,.06));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .business h2{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+  .business p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;max-width:62ch}
+  footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:var(--text);text-decoration:none}
+  @media(max-width:840px){
+    .hero{grid-template-columns:1fr;padding-top:20px}
+    .main-grid{grid-template-columns:1fr}
+    .chat-log{max-height:50vh}
+    .top-links{display:none}
+    .chat-card{min-height:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://vanegasdj.github.io/epk/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb45e"/><stop offset="1" stop-color="#ff6b57"/></linearGradient>
+          <radialGradient id="g2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb45e"/><stop offset="1" stop-color="#ff6b57"/></radialGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="#14121b" stroke="rgba(255,255,255,.12)"/>
+        <circle cx="32" cy="32" r="17" fill="none" stroke="url(#g1)" stroke-width="2.4" opacity=".85"/>
+        <circle cx="32" cy="32" r="10" fill="url(#g2)" opacity=".95"/>
+        <circle cx="32" cy="32" r="3" fill="#14121b"/>
+        <path d="M32 6v5M32 53v5M6 32h5M53 32h5" stroke="url(#g1)" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span><b>VANEGAS DJ</b><span>El anfitrión del atardecer</span></span>
+    </a>
+    <nav class="top-links" aria-label="Enlaces">
+      <a class="pill" href="https://vanegasdj.github.io/epk/" target="_blank" rel="noopener">EPK / Rider</a>
+      <a class="pill" href="https://instagram.com/vanegasdj.co" target="_blank" rel="noopener">@vanegasdj.co</a>
+      <a class="pill" href="https://wa.me/573008543156?text=Hola%20Vanegas%20DJ%2C%20quiero%20informaci%C3%B3n%20para%20mi%20evento." target="_blank" rel="noopener">WhatsApp directo</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Deep House · Jazz House · Soulful House</span>
+      <h1>Agenda tu fecha.<br><em>Construyamos la noche.</em></h1>
+      <p class="lead">Cuéntame de tu evento en menos de un minuto. Reviso disponibilidad y te confirmo por WhatsApp. Cabina propia (DDJ-SR + Serato) · Medellín, Bello y Oriente antioqueño.</p>
+      <div class="chips" aria-label="Tipos de evento">
+        <span class="tag">Matrimonios</span><span class="tag">Rooftops y bares</span><span class="tag">Eventos privados</span><span class="tag">Hoteles y salones</span><span class="tag">Atardeceres</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-grid">
+    <section class="card chat-card" aria-label="Asistente de reservas">
+      <div class="chat-head">
+        <div class="avatar">V</div>
+        <div><b>Asistente de reservas</b><small>Vanegas DJ · responde al instante</small></div>
+        <div class="online"><i></i>En línea</div>
+      </div>
+      <div id="chat-log" class="chat-log" aria-live="polite"></div>
+      <div class="composer">
+        <div id="quick" class="quick"></div>
+        <div id="input-area" class="input-row"></div>
+        <div id="error" class="error" role="alert"></div>
+        <div class="hint">Al finalizar se abrirá WhatsApp con tu solicitud escrita. Tus datos solo se usan para responderte.</div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card side-card">
+        <h3>Tu solicitud</h3>
+        <ul id="live-summary" class="live-summary"><li class="empty">Aún no has respondido nada.</li></ul>
+      </div>
+      <div class="card side-card">
+        <h3>Lo que llevo a tu evento</h3>
+        <div class="features">
+          <div class="feature"><span class="dot">♪</span><span>Sets de Deep House, Jazz House y Soulful House según el formato de tu evento.</span></div>
+          <div class="feature"><span class="dot">◈</span><span>Cabina propia: DDJ-SR + Serato, lista para montar en salones, terrazas o rooftops.</span></div>
+          <div class="feature"><span class="dot">✓</span><span>Me adapto a la hora, el espacio y el público. Coordinación previa del montaje.</span></div>
+        </div>
+        <div class="contact-strip">
+          <a href="https://vanegasdj.github.io/epk/" target="_blank" rel="noopener">→ Ver EPK con sets y rider</a>
+          <a href="https://wa.me/573008543156" target="_blank" rel="noopener">→ WhatsApp: 300 854 3156</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="business">
+    <div>
+      <h2>¿Tienes un restaurante, hotel, clínica o salón con reservas?</h2>
+      <p>Este mismo asistente se adapta a tu negocio: recibe solicitudes, responde fuera de horario y organiza tus citas o reservas. Escríbeme y te muestro una demo con tu negocio.</p>
+    </div>
+    <a class="btn primary" href="https://wa.me/573008543156?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20asistente%20de%20reservas%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero la demo para mi negocio</a>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Vanegas DJ · Medellín y Bello</span>
+    <span><a href="https://instagram.com/vanegasdj.co" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/573008543156" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://vanegasdj.github.io/epk/" target="_blank" rel="noopener">EPK</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const WA = '573008543156';
+  const EPK = 'https://vanegasdj.github.io/epk/';
+  const params = new URLSearchParams(location.search);
+  const REF = (params.get('ref') || '').trim().slice(0,60);
+  const state = { step:0, data:{ eventType:'', date:'', flexible:false, city:'', venue:'', duration:'', startTime:'', guests:'', name:'', notes:'' }, editing:null };
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const log = $('#chat-log'), quick = $('#quick'), inputArea = $('#input-area'), errorEl = $('#error'), liveSummary = $('#live-summary');
+  const todayStr = (()=>{ const d=new Date(); const y=d.getFullYear(); const m=String(d.getMonth()+1).padStart(2,'0'); const dd=String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${dd}`; })();
+  $('#year').textContent = new Date().getFullYear();
+
+  const evtLabels = { 'Matrimonio':'Matrimonio','Cumpleaños':'Cumpleaños','Quinceañera':'Quinceañera','Evento corporativo':'Evento corporativo','Rooftop / bar':'Rooftop / bar','Otro':'Otro' };
+  const shortDate = (iso) => {
+    if(!iso) return '';
+    if(iso === 'flexible') return 'Aún no tengo fecha (flexible)';
+    const d = new Date(iso + 'T12:00:00');
+    if(isNaN(d)) return iso;
+    return new Intl.DateTimeFormat('es-CO',{weekday:'short', day:'numeric', month:'long', year:'numeric'}).format(d);
+  };
+  const esc = (s) => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function addMsg(role, text){
+    const el = document.createElement('div');
+    el.className = 'msg ' + role;
+    el.textContent = text;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+  function typingThen(fn, delay=380){
+    const t = document.createElement('div');
+    t.className = 'msg bot typing';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    log.appendChild(t); log.scrollTop = log.scrollHeight;
+    setTimeout(()=>{ t.remove(); fn(); }, delay);
+  }
+  function scrollBottom(){ requestAnimationFrame(()=>{ log.scrollTop = log.scrollHeight; }); }
+
+  function summaryRows(){
+    const d = state.data;
+    const rows = [];
+    if(d.eventType) rows.push(['Evento', d.eventType]);
+    if(d.date) rows.push(['Fecha', shortDate(d.date)]);
+    if(d.city) rows.push(['Ciudad', d.city]);
+    if(d.venue) rows.push(['Lugar', d.venue]);
+    if(d.duration) rows.push(['Duración', d.duration]);
+    if(d.startTime) rows.push(['Hora inicio', d.startTime]);
+    if(d.guests) rows.push(['Invitados', d.guests]);
+    if(d.name) rows.push(['Nombre', d.name]);
+    return rows;
+  }
+  function renderLiveSummary(){
+    const rows = summaryRows();
+    if(!rows.length){ liveSummary.innerHTML = '<li class="empty">Aún no has respondido nada.</li>'; return; }
+    liveSummary.innerHTML = rows.map(([k,v])=>`<li><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></li>`).join('');
+  }
+  function clearUI(){ quick.innerHTML=''; inputArea.innerHTML=''; errorEl.textContent=''; }
+  function addChip(label, onClick, secondary=false){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = label;
+    b.addEventListener('click', onClick);
+    quick.appendChild(b);
+    return b;
+  }
+  function addTextInput(opts){
+    const inp = document.createElement('input');
+    inp.type = opts.type || 'text';
+    inp.placeholder = opts.placeholder || '';
+    inp.setAttribute('aria-label', opts.aria || opts.placeholder || 'Respuesta');
+    if(opts.min) inp.min = opts.min;
+    if(opts.max) inp.max = opts.max;
+    if(opts.value) inp.value = opts.value;
+    inputArea.appendChild(inp);
+    if(opts.button !== false){
+      const b = document.createElement('button');
+      b.type='button'; b.className='btn primary small'; b.textContent = opts.button || 'Continuar';
+      b.addEventListener('click', ()=>{ if(opts.onSubmit) opts.onSubmit(inp.value); });
+      inputArea.appendChild(b);
+      inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); if(opts.onSubmit) opts.onSubmit(inp.value); } });
+    }
+    return inp;
+  }
+
+  const flow = [];
+  // Step 0: event type
+  flow[0] = {
+    prompt:()=> '¡Hola! 👋 Soy el asistente de Vanegas DJ. Te ayudo a solicitar tu fecha en menos de 1 minuto.\n¿Qué tipo de evento es?',
+    render(){
+      ['Matrimonio','Cumpleaños','Quinceañera','Evento corporativo','Rooftop / bar','Otro'].forEach(v=>{
+        addChip(v, ()=>answer(0, v));
+      });
+    }
+  };
+  // Step 1: date
+  flow[1] = {
+    prompt:()=> 'Perfecto. ¿Para qué fecha es el evento?',
+    render(){
+      const inp = addTextInput({type:'date', min:todayStr, aria:'Fecha del evento', button:false, onSubmit:(v)=>submitDate(v)});
+      const b = document.createElement('button');
+      b.type='button'; b.className='btn primary small'; b.textContent='Continuar';
+      b.addEventListener('click', ()=>submitDate(inp.value));
+      inputArea.appendChild(b);
+      addChip('Aún no tengo fecha', ()=>{ state.data.date='flexible'; state.data.flexible=true; addMsg('user','Aún no tengo fecha'); next(1); });
+    }
+  };
+  function submitDate(v){
+    if(!v){ errorEl.textContent='Elige una fecha o toca “Aún no tengo fecha”.'; return; }
+    if(v < todayStr){ errorEl.textContent='La fecha debe ser hoy o en adelante.'; return; }
+    errorEl.textContent='';
+    state.data.date = v; state.data.flexible = false;
+    addMsg('user', shortDate(v));
+    next(1);
+  }
+  // Step 2: city
+  flow[2] = {
+    prompt:()=> '¿En qué ciudad o municipio será el evento?',
+    render(){
+      ['Medellín','Bello','Rionegro','Marinilla'].forEach(c=>addChip(c, ()=>answer(2,c,true)));
+      const inp = addTextInput({placeholder:'Otra ciudad o municipio', aria:'Ciudad del evento', button:'Usar esta', onSubmit:(v)=>{ if(!v.trim()){ errorEl.textContent='Escribe la ciudad o elige una opción.'; return; } answer(2, v.trim()); }});
+    }
+  };
+  // Step 3: venue
+  flow[3] = {
+    prompt:()=> '¿Ya tienes lugar o dirección aproximada? (Si no, puedes saltarlo)',
+    render(){
+      addTextInput({placeholder:'Ej. Casa de campo en Marinilla / Hotel…', aria:'Lugar del evento', button:'Guardar', onSubmit:(v)=>{ state.data.venue=v.trim(); addMsg('user', v.trim() || 'Aún no tengo lugar'); next(3); }});
+      addChip('Aún no tengo lugar', ()=>{ state.data.venue=''; addMsg('user','Aún no tengo lugar'); next(3); });
+    }
+  };
+  // Step 4: duration
+  flow[4] = {
+    prompt:()=> '¿Cuánto tiempo necesitas la música?',
+    render(){
+      ['2 horas','3 horas','4 horas','5 horas','6 horas o más','Aún no sé'].forEach(v=>addChip(v, ()=>answer(4,v)));
+      const row = document.createElement('div');
+      row.className='input-row'; row.style.marginTop='4px';
+      const inp = document.createElement('input');
+      inp.type='time'; inp.setAttribute('aria-label','Hora de inicio'); inp.value='';
+      row.appendChild(inp);
+      const b = document.createElement('button'); b.type='button'; b.className='btn ghost small'; b.textContent='Tengo hora de inicio';
+      b.addEventListener('click', ()=>{ state.data.startTime = inp.value || ''; if(inp.value) addMsg('assistant', `Hora de inicio anotada: ${inp.value}`); });
+      row.appendChild(b);
+      inputArea.appendChild(row);
+    }
+  };
+  // Step 5: guests
+  flow[5] = {
+    prompt:()=> '¿Cuántos invitados esperan, más o menos?',
+    render(){
+      ['Hasta 50','50 a 100','100 a 200','Más de 200','Aún no sé'].forEach(v=>addChip(v, ()=>answer(5,v)));
+    }
+  };
+  // Step 6: name
+  flow[6] = {
+    prompt:()=> '¿A nombre de quién es el evento?',
+    render(){
+      addTextInput({placeholder:'Tu nombre', aria:'Nombre de contacto', button:'Continuar', onSubmit:(v)=>{ if(!v.trim()){ errorEl.textContent='Escribe tu nombre.'; return; } state.data.name=v.trim(); addMsg('user', v.trim()); next(6); }});
+    }
+  };
+  // Step 7: optional notes
+  flow[7] = {
+    prompt:()=> '¿Algo más que deba saber? (opcional: estilo, presupuesto, requerimientos, hora del atardecer…)',
+    render(){
+      addTextInput({placeholder:'Opcional', aria:'Notas del evento', button:'Continuar', onSubmit:(v)=>{ state.data.notes=v.trim(); addMsg('user', v.trim() || 'Sin notas extra'); next(7); }});
+      addChip('Nada extra', ()=>{ state.data.notes=''; addMsg('user','Sin notas extra'); next(7); });
+    }
+  };
+  // Results
+  flow[8] = { prompt:()=> '', render(){} };
+
+  function answer(step, value, showUser=true){
+    errorEl.textContent='';
+    if(showUser) addMsg('user', value);
+    if(step===0) state.data.eventType = value;
+    if(step===2) state.data.city = value;
+    if(step===4) state.data.duration = value;
+    if(step===5) state.data.guests = value;
+    next(step);
+  }
+
+  function buildWhatsAppText(){
+    const d = state.data;
+    let msg = 'Hola Vanegas DJ 👋 Quiero solicitar una fecha para mi evento.\n\n';
+    msg += `• Evento: ${d.eventType || '-'}\n`;
+    msg += `• Fecha: ${shortDate(d.date) || '-'}\n`;
+    msg += `• Ciudad: ${d.city || '-'}\n`;
+    if(d.venue) msg += `• Lugar: ${d.venue}\n`;
+    msg += `• Duración: ${d.duration || '-'}\n`;
+    if(d.startTime) msg += `• Hora de inicio: ${d.startTime}\n`;
+    msg += `• Invitados: ${d.guests || '-'}\n`;
+    msg += `• Nombre: ${d.name || '-'}\n`;
+    if(d.notes) msg += `• Notas: ${d.notes}\n`;
+    if(REF) msg += `• Ref: ${REF}\n`;
+    msg += '\n¿Me confirmas disponibilidad y valores? Gracias 🙏';
+    return msg;
+  }
+
+  function next(step){
+    state.step = step + 1;
+    renderLiveSummary();
+    clearUI();
+    if(state.step >= flow.length || state.step === 8){ showFinal(); return; }
+    const cur = flow[state.step];
+    typingThen(()=>{
+      if(state.step === flow.length || state.step === 8) return;
+      addMsg('bot', cur.prompt());
+      cur.render();
+    }, 320);
+  }
+
+  function showFinal(){
+    state.step = 8;
+    clearUI();
+    typingThen(()=>{
+      addMsg('bot', '¡Listo! Este es el resumen de tu solicitud:');
+      const box = document.createElement('div');
+      box.className = 'summary-box';
+      const rows = summaryRows();
+      if(state.data.notes) rows.push(['Notas', state.data.notes]);
+      box.innerHTML = rows.map(([k,v])=>`<div class="row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('');
+      log.appendChild(box);
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+      const waUrl = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(buildWhatsAppText());
+      const send = document.createElement('a');
+      send.className='btn primary'; send.href=waUrl; send.target='_blank'; send.rel='noopener'; send.textContent='Enviar solicitud por WhatsApp';
+      const again = document.createElement('button'); again.type='button'; again.className='btn ghost small'; again.textContent='Volver a empezar';
+      again.addEventListener('click', reset);
+      actions.appendChild(send); actions.appendChild(again);
+      log.appendChild(actions);
+      const note = document.createElement('div');
+      note.className='hint'; note.textContent='Se abrirá WhatsApp con el mensaje listo para enviar. Si no se abre, escríbeme al 300 854 3156.';
+      log.appendChild(note);
+      scrollBottom();
+      // Also show quick direct link for mobile fallback
+      const dir = document.createElement('a');
+      dir.className='btn ghost small'; dir.href='https://wa.me/'+WA; dir.target='_blank'; dir.rel='noopener'; dir.textContent='Abrir chat directo';
+      const actions2 = document.createElement('div'); actions2.className='actions'; actions2.appendChild(dir);
+      log.appendChild(actions2);
+    }, 420);
+  }
+
+  function reset(){
+    state.step = 0; state.data = { eventType:'', date:'', flexible:false, city:'', venue:'', duration:'', startTime:'', guests:'', name:'', notes:'' };
+    log.innerHTML = ''; clearUI(); renderLiveSummary(); start();
+  }
+
+  function start(){
+    addMsg('bot', '¡Hola! 👋 Soy el asistente de Vanegas DJ. Te ayudo a solicitar tu fecha en menos de 1 minuto.\n¿Qué tipo de evento es?');
+    flow[0].render();
+  }
+
+  // small helper: allow manual typing as "Otro" for event type only via chip; no free text needed
+  start();
+})();
+</script>
+</body>
+</html>
