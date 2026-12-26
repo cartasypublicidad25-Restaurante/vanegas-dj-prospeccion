@@ -130,6 +130,7 @@
     </a>
     <nav class="top-links" aria-label="Enlaces">
       <a class="pill" href="https://vanegasdj.github.io/epk/" target="_blank" rel="noopener">EPK / Rider</a>
+      <a class="pill" href="https://cal.com/vanegas-dj/cotizacion" target="_blank" rel="noopener">Agendar llamada</a>
       <a class="pill" href="https://instagram.com/vanegasdj.co" target="_blank" rel="noopener">@vanegasdj.co</a>
       <a class="pill" href="https://wa.me/573008543156?text=Hola%20Vanegas%20DJ%2C%20quiero%20informaci%C3%B3n%20para%20mi%20evento." target="_blank" rel="noopener">WhatsApp directo</a>
     </nav>
@@ -176,6 +177,7 @@
         </div>
         <div class="contact-strip">
           <a href="https://vanegasdj.github.io/epk/" target="_blank" rel="noopener">→ Ver EPK con sets y rider</a>
+          <a href="https://cal.com/vanegas-dj/cotizacion" target="_blank" rel="noopener">→ Agendar llamada de cotización (15 min)</a>
           <a href="https://wa.me/573008543156" target="_blank" rel="noopener">→ WhatsApp: 300 854 3156</a>
         </div>
       </div>
@@ -424,12 +426,14 @@
       const waUrl = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(buildWhatsAppText());
       const send = document.createElement('a');
       send.className='btn primary'; send.href=waUrl; send.target='_blank'; send.rel='noopener'; send.textContent='Enviar solicitud por WhatsApp';
+      const call = document.createElement('a');
+      call.className='btn ghost small'; call.href='https://cal.com/vanegas-dj/cotizacion'; call.target='_blank'; call.rel='noopener'; call.textContent='Agendar llamada de 15 min';
       const again = document.createElement('button'); again.type='button'; again.className='btn ghost small'; again.textContent='Volver a empezar';
       again.addEventListener('click', reset);
-      actions.appendChild(send); actions.appendChild(again);
+      actions.appendChild(send); actions.appendChild(call); actions.appendChild(again);
       log.appendChild(actions);
       const note = document.createElement('div');
-      note.className='hint'; note.textContent='Se abrirá WhatsApp con el mensaje listo para enviar. Si no se abre, escríbeme al 300 854 3156.';
+      note.className='hint'; note.textContent='Se abrirá WhatsApp con el mensaje listo para enviar. Si no se abre, escríbeme al 300 854 3156. También puedes agendar una llamada de cotización de 15 minutos.';
       log.appendChild(note);
       scrollBottom();
       // Also show quick direct link for mobile fallback
