@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recursos gratis · Vanegas DJ & Carta Viva</title>
+<meta name="description" content="Guías, checklists y plantillas gratis para negocios con reservas y para DJs: recepcionista IA, agenda web, WhatsApp y contenido.">
+<meta property="og:title" content="Recursos gratis · Vanegas DJ & Carta Viva">
+<meta property="og:description" content="Lo que aprendemos construyendo sistemas con IA, para que lo uses en tu negocio.">
+<style>
+  :root{--bg:#0b0a10;--panel:#14121b;--line:rgba(255,255,255,.10);--text:#f7f1e8;--muted:#a9a2b8;--gold:#ffb45e;--coral:#ff6b57;--mint:#7be0b1;--green:#65d493;--radius:22px;--shadow:0 20px 55px rgba(0,0,0,.4)}
+  *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;overflow-x:hidden;background:radial-gradient(900px 600px at 85% -10%,rgba(255,180,94,.18),transparent 60%),radial-gradient(700px 500px at -10% 25%,rgba(123,224,177,.10),transparent 65%),linear-gradient(180deg,#0b0a10,#0c0e12 60%,#08090d)}
+  a{color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:0 auto}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand svg{width:42px;height:42px;flex:none}.brand b{display:block;font-size:15px;letter-spacing:.14em}.brand span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .top-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.pill{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:12.5px;background:rgba(255,255,255,.03);transition:.2s}.pill:hover{border-color:rgba(255,180,94,.6);background:rgba(255,180,94,.08)}
+  .hero{padding:34px 0 18px;max-width:820px}.eyebrow{display:inline-flex;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,180,94,.35);background:rgba(255,180,94,.08);color:var(--gold);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:800}
+  h1{font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-.03em;margin:16px 0 12px;font-weight:850}h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:16px;line-height:1.6;max-width:62ch;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:24px 0 10px}.card{background:linear-gradient(180deg,rgba(26,23,36,.95),rgba(16,14,23,.95));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:10px}
+  .card .k{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:800}.card h2{margin:0;font-size:21px;line-height:1.2;letter-spacing:-.01em}.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+  .card ul{margin:2px 0 6px;padding-left:18px;color:#d9d2e3;font-size:13px;line-height:1.6}.card li{margin-bottom:4px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+  .btn{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font:inherit;font-weight:800;font-size:13px;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}.btn.primary{background:linear-gradient(135deg,var(--gold),var(--coral));color:#1b1020}.btn.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn.ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}.btn.ghost:hover{border-color:rgba(255,255,255,.3)}
+  .wide{grid-column:1/-1}
+  .check{display:grid;gap:8px;margin-top:6px}.check label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);font-size:13px;line-height:1.45;cursor:pointer}.check input{margin-top:3px;accent-color:var(--gold);width:16px;height:16px;flex:none}.check label:has(input:checked){border-color:rgba(101,212,147,.5);background:rgba(101,212,147,.08)}
+  .score{margin-top:8px;font-size:13px;color:var(--gold);font-weight:700}
+  .note{font-size:11.5px;color:var(--muted);line-height:1.5;margin:0}
+  .band{margin:22px 0 34px;padding:24px;border-radius:var(--radius);border:1px solid rgba(255,180,94,.28);background:linear-gradient(135deg,rgba(255,180,94,.10),rgba(123,224,177,.06));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.band h2{margin:0 0 6px;font-size:22px}.band p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;max-width:60ch}
+  footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--text);text-decoration:none}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}.top-links{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../recursos/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb45e"/><stop offset="1" stop-color="#ff6b57"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#14121b" stroke="rgba(255,255,255,.12)"/><path d="M16 22c6-3 11-3 16 0 5-3 10-3 16 0v20c-6-3-11-3-16 0-5-3-10-3-16 0Z" fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 22v20" stroke="url(#g)" stroke-width="2.2"/></svg>
+      <span><b>RECURSOS · VANEGAS DJ</b><span>Lo que construimos, para tu negocio</span></span>
+    </a>
+    <nav class="top-links" aria-label="Enlaces">
+      <a class="pill" href="../agenda/">Agenda Vanegas DJ</a>
+      <a class="pill" href="../reservas/">Recepcionista IA</a>
+      <a class="pill" href="https://cal.com/vanegas-dj/cotizacion" target="_blank" rel="noopener">Agendar llamada</a>
+      <a class="pill" href="https://wa.me/573008543156?text=Hola%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Gratis · Aplicable hoy</span>
+    <h1>Recursos para que tu negocio <em>pierda menos clientes</em> y se vea más profesional.</h1>
+    <p class="lead">Guías, checklists y plantillas que salen de lo que construimos todos los días con IA, automatización y contenido. Tómalas, aplícalas y si quieres que te lo dejemos funcionando, escríbenos.</p>
+  </section>
+
+  <main class="grid">
+    <section class="card wide" id="checklist">
+      <span class="k">Checklist gratis · 2 minutos</span>
+      <h2>7 señales de que tu negocio está perdiendo reservas por WhatsApp</h2>
+      <p>Marca las que te pasan hoy. No es para asustarte: es para saber por dónde empezar a recuperar clientes.</p>
+      <div class="check" id="check-list">
+        <label><input type="checkbox"> Te escriben de noche o cuando estás cerrado y respondes al otro día (o nunca).</label>
+        <label><input type="checkbox"> Tienes chats sin leer o mensajes de ayer que todavía no contestas.</label>
+        <label><input type="checkbox"> Anotas reservas en cuaderno, en el chat o de memoria y se te han olvidado.</label>
+        <label><input type="checkbox"> La gente pregunta lo mismo todo el tiempo: horario, dirección, precio, parqueadero.</label>
+        <label><input type="checkbox"> No mandas recordatorios antes de la cita y algunos clientes no llegan.</label>
+        <label><input type="checkbox"> Cuando estás ocupado o sin señal, los mensajes se acumulan y se enfrían.</label>
+        <label><input type="checkbox"> No sabes cuántos mensajes recibes al día ni cuántas reservas se pierden.</label>
+      </div>
+      <div id="score" class="score" aria-live="polite"></div>
+      <div class="actions">
+        <a class="btn primary" href="https://wa.me/573008543156?text=Hola%2C%20hice%20la%20checklist%20de%207%20se%C3%B1ales%20y%20quiero%20ver%20c%C3%B3mo%20me%20ayuda%20la%20recepcionista%20IA." target="_blank" rel="noopener">Quiero resolver esto con la recepcionista IA</a>
+        <a class="btn ghost" href="../reservas/#demo">Probar la demo</a>
+      </div>
+      <p class="note">Honestidad: si no te reconoces en ninguna, no necesitas contratar nada todavía. Guárdala para cuando te pase.</p>
+    </section>
+
+    <section class="card">
+      <span class="k">Guía · Recepcionista IA</span>
+      <h2>Qué hace una recepcionista IA y cómo se monta en tu negocio</h2>
+      <p>El flujo completo explicado fácil, adaptado de los sistemas de IA para negocios:</p>
+      <ul>
+        <li><b>1. Escucha:</b> recibe el WhatsApp y transcribe notas de voz.</li>
+        <li><b>2. Entiende:</b> detecta qué necesita el cliente y consulta tu agenda real.</li>
+        <li><b>3. Agenda:</b> ofrece horarios libres, crea la cita, guarda la ficha y envía la ubicación.</li>
+        <li><b>4. Reporta:</b> te manda el resumen del día, recordatorios y avisos si algo falla.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="../reservas/">Ver cómo funciona y probar demo</a>
+        <a class="btn ghost" href="https://wa.me/573008543156?text=Hola%2C%20quiero%20la%20gu%C3%ADa%20completa%20de%20la%20recepcionista%20IA%20para%20mi%20negocio." target="_blank" rel="noopener">Pedir guía completa</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="k">Plantilla · DJs y profesionales</span>
+      <h2>Agenda web para que te pidan fechas sin colar mensajes</h2>
+      <p>Así funciona la agenda de Vanegas DJ: el cliente responde tipo de evento, fecha, ciudad, duración e invitados; al final envía la solicitud por WhatsApp o agenda una llamada de 15 min en Cal.com.</p>
+      <p>Úsala como inspiración para tu marca personal, tu salón, tu consultorio o tu estudio. Lo importante: preguntas claras, un resumen y un solo siguiente paso.</p>
+      <div class="actions">
+        <a class="btn primary" href="../agenda/" target="_blank" rel="noopener">Ver agenda de ejemplo</a>
+        <a class="btn ghost" href="https://wa.me/573008543156?text=Hola%2C%20quiero%20una%20agenda%20web%20como%20la%20de%20Vanegas%20DJ%20para%20mi%20marca%2Fnegocio." target="_blank" rel="noopener">Quiero una agenda así</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="k">Guía rápida · Contenido con IA</span>
+      <h2>Cómo pedirle a una IA un video animado para explicar tu servicio</h2>
+      <p>La idea que viralizó @sanji.chien: un solo “skill”/plantilla para convertir una explicación en motion graphics. Nuestra versión práctica:</p>
+      <ul>
+        <li>Define 4 escenas: problema → cómo funciona → resultado → llamada a la acción.</li>
+        <li>Pide a la IA un archivo HTML/CSS animado (sin instalar nada) con esas 4 escenas.</li>
+        <li>Graba la pantalla en vertical 9:16 y súbelo como Reel. Exporta también para TikTok/Shorts.</li>
+        <li>Invita a comentar una palabra clave (“AGENDA”, “CARTA”) para mandar la demo por DM.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://wa.me/573008543156?text=Hola%2C%20quiero%20la%20plantilla%20para%20hacer%20un%20video%20animado%20con%20IA%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero la plantilla</a>
+        <a class="btn ghost" href="../motion/" target="_blank" rel="noopener">Ver animación de ejemplo</a>
+      </div>
+      <p class="note">No es magia: la IA ayuda a escribir la animación, tú le das el mensaje y el toque final. Si quieres, te lo hacemos como servicio.</p>
+    </section>
+
+    <section class="card">
+      <span class="k">Bono · Negocios con reservas</span>
+      <h2>Lo que necesitas tener listo antes de automatizar</h2>
+      <ul>
+        <li>Tus servicios/productos y precios claros.</li>
+        <li>Horarios de atención y reglas (abonos, cancelaciones, tiempos).</li>
+        <li>Una agenda digital (Google Calendar, Cal.com o tu sistema).</li>
+        <li>Un número de WhatsApp para el negocio.</li>
+        <li>Las 10 preguntas más frecuentes de tus clientes y sus respuestas.</li>
+        <li>Quién atiende los casos que la IA debe pasar a humano.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://wa.me/573008543156?text=Hola%2C%20tengo%20un%20negocio%20con%20reservas%20y%20quiero%20prepararme%20para%20automatizar%20con%20IA." target="_blank" rel="noopener">Hablar de mi negocio</a>
+      </div>
+    </section>
+  </main>
+
+  <section class="band">
+    <div>
+      <h2>¿Quieres que lo dejemos funcionando por ti?</h2>
+      <p>Hacemos la configuración contigo: agenda, WhatsApp, IA, pruebas y acompañamiento. Si prefieres, empieza con una llamada de 15 minutos y vemos qué te conviene de verdad.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="https://cal.com/vanegas-dj/cotizacion" target="_blank" rel="noopener">Agendar diagnóstico</a>
+      <a class="btn ghost" href="https://ig.me/m/vanegasdj.co" target="_blank" rel="noopener">Escribir “AGENDA” por Instagram</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Vanegas DJ · Carta Viva</span>
+    <span><a href="../agenda/">Agenda</a> · <a href="../reservas/">Recepcionista IA</a> · <a href="https://instagram.com/vanegasdj.co" target="_blank" rel="noopener">@vanegasdj.co</a> · <a href="https://wa.me/573008543156" target="_blank" rel="noopener">WhatsApp</a></span>
+  </footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const boxes=[...document.querySelectorAll('#check-list input')];
+  const score=document.getElementById('score');
+  function update(){const n=boxes.filter(b=>b.checked).length; score.textContent = n===0 ? 'Marca las que te pasen (o ninguna).' : n+" de 7 señales. "+(n>=3?'Ya hay oportunidades claras para automatizar tus reservas.':n>=1?'Empieza por lo más fácil: responder y ordenar.':'Muy bien: mantén el orden.');}
+  boxes.forEach(b=>b.addEventListener('change',update)); update();
+})();
+</script>
+</body>
+</html>

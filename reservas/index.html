@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta Viva · Recepcionista IA y Reservas 24/7</title>
+<meta name="description" content="Recepcionista IA por WhatsApp para restaurantes, hoteles, fincas, clínicas y salones: contesta, entiende notas de voz, consulta tu agenda real, agenda citas y te manda el resumen diario.">
+<meta property="og:title" content="Carta Viva · Recepcionista IA y Reservas 24/7">
+<meta property="og:description" content="Responde, agenda y te avisa. Hasta cuando estás cerrado.">
+<style>
+  :root{--bg:#08100d;--panel:#0f1a16;--panel-2:#13221c;--line:rgba(255,255,255,.10);--text:#f4f7f2;--muted:#9fb0a8;--gold:#ffcf7a;--mint:#7be0b1;--coral:#ff8f73;--violet:#a793ff;--green:#65d493;--radius:22px;--shadow:0 24px 70px rgba(0,0,0,.45)}
+  *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;overflow-x:hidden;background:radial-gradient(900px 600px at 88% -10%,rgba(123,224,177,.18),transparent 60%),radial-gradient(700px 500px at -10% 25%,rgba(255,207,122,.12),transparent 65%),linear-gradient(180deg,#08100d,#0a1310 60%,#070d0b)}
+  a{color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:0 auto}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand svg{width:42px;height:42px;flex:none}.brand b{display:block;font-size:15px;letter-spacing:.14em}.brand span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .top-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:12.5px;background:rgba(255,255,255,.03);transition:.2s}.pill:hover{border-color:rgba(123,224,177,.55);background:rgba(123,224,177,.08)}
+  .hero{padding:34px 0 16px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:end}
+  .eyebrow{display:inline-flex;padding:7px 12px;border-radius:999px;border:1px solid rgba(123,224,177,.35);background:rgba(123,224,177,.08);color:var(--mint);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:800}
+  h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.03em;margin:16px 0 12px;font-weight:850}h1 em{font-style:normal;background:linear-gradient(90deg,var(--mint),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:16px;line-height:1.6;max-width:62ch;margin:0}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{font-size:12px;padding:7px 11px;border-radius:999px;border:1px dashed rgba(255,255,255,.17);color:#d8e3de}
+  .anim-card{background:linear-gradient(180deg,rgba(19,34,28,.95),rgba(12,21,17,.95));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden;min-height:200px}
+  .anim-card:before{content:"";position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;background:radial-gradient(circle,rgba(123,224,177,.22),transparent 65%);pointer-events:none}
+  .node{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);font-size:12.5px;margin-top:8px;animation:float 3.2s ease-in-out infinite;position:relative;z-index:1}
+  .node:nth-child(2){animation-delay:.35s;margin-left:16px}.node:nth-child(3){animation-delay:.7s;margin-left:32px}
+  .node .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(123,224,177,.15);color:var(--mint);font-size:12px;flex:none}
+  .node b{font-weight:700}.node small{color:var(--muted);margin-left:auto;font-size:11px}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .sec{padding:30px 0 10px}.sec-title{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}.sec-title h2{margin:0;font-size:clamp(24px,3.4vw,36px);letter-spacing:-.02em}.sec-title p{margin:0;color:var(--muted);font-size:14px;max-width:55ch;line-height:1.5}
+  .demo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+  .card{background:linear-gradient(180deg,rgba(19,34,28,.95),rgba(12,21,17,.95));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .chat-card{overflow:hidden;display:flex;flex-direction:column;min-height:520px}.chat-head{display:flex;align-items:center;gap:12px;padding:15px 17px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--mint),var(--gold));color:#0b1a13;font-weight:900;flex:none}
+  .chat-head b{display:block;font-size:14px}.chat-head small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.online{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;color:#d8e3de;white-space:nowrap}.online i{display:block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(101,212,147,.12)}
+  .chat-log{flex:1;overflow-y:auto;padding:20px 16px 6px;display:flex;flex-direction:column;gap:12px;max-height:560px}
+  .msg{max-width:86%;padding:12px 14px;border-radius:16px;font-size:14px;line-height:1.48;white-space:pre-wrap;word-wrap:break-word;animation:pop .22s ease both}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .msg.bot{align-self:flex-start;background:#1b2d26;border:1px solid rgba(255,255,255,.06);border-bottom-left-radius:5px}.msg.user{align-self:flex-end;background:linear-gradient(135deg,rgba(123,224,177,.95),rgba(255,207,122,.95));color:#0b1a13;font-weight:650;border-bottom-right-radius:5px}
+  .msg.typing{display:inline-flex;gap:5px;align-items:center;width:auto;padding:13px 16px}.msg.typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite ease-in-out}.msg.typing span:nth-child(2){animation-delay:.15s}.msg.typing span:nth-child(3){animation-delay:.3s}
+  @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+  .composer{border-top:1px solid var(--line);padding:14px 16px 16px;background:rgba(255,255,255,.02)}.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.quick:empty{display:none}
+  .chip{cursor:pointer;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:13px;padding:9px 13px;border-radius:999px;transition:.18s}.chip:hover{border-color:rgba(123,224,177,.72);background:rgba(123,224,177,.1);transform:translateY(-1px)}
+  .input-row{display:flex;gap:8px}.input-row input[type="text"],.input-row input[type="date"]{flex:1;min-width:0;background:#0a1410;border:1px solid rgba(255,255,255,.14);border-radius:12px;color:var(--text);padding:12px 13px;font:inherit;font-size:14px;outline:none}.input-row input:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(123,224,177,.12)}
+  .btn{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:800;font-size:13.5px;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.btn.primary{background:linear-gradient(135deg,var(--mint),var(--gold));color:#0b1a13}.btn.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn.ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}.btn.ghost:hover{border-color:rgba(255,255,255,.3)}.btn.small{padding:9px 12px;font-size:12.5px;border-radius:10px}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.45}.error{color:#ff9d9d;font-size:12px;margin-top:7px;min-height:16px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .steps{display:grid;gap:10px;padding:18px}.step{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.step .n{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(123,224,177,.13);color:var(--mint);font-weight:900;font-size:13px;flex:none}.step b{display:block;font-size:13.5px;margin-bottom:3px}.step p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.45}
+  .who{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.who .card{padding:16px}.who b{display:block;font-size:14px;margin-bottom:5px}.who p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.45}.who .ic{font-size:18px;margin-bottom:8px;display:block}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.plan{padding:20px;display:flex;flex-direction:column;gap:10px}.plan h3{margin:0;font-size:18px}.plan .tagline{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0}.plan ul{margin:4px 0 8px;padding:0;list-style:none;display:grid;gap:7px;font-size:12.8px;color:#d4dfd9}.plan li:before{content:"✓";color:var(--mint);font-weight:900;margin-right:7px}.plan .btn{margin-top:auto}.plan.featured{border-color:rgba(123,224,177,.5);box-shadow:0 24px 70px rgba(0,0,0,.45),0 0 0 1px rgba(123,224,177,.15)}
+  .faq{display:grid;gap:8px}.faq details{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);padding:0 16px}.faq summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--mint);font-weight:900}.faq details[open] summary:after{content:"–"}.faq p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.55}
+  .band{margin:28px 0 34px;padding:24px;border-radius:var(--radius);border:1px solid rgba(123,224,177,.28);background:linear-gradient(135deg,rgba(123,224,177,.11),rgba(255,207,122,.07));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.band h2{margin:0 0 6px;font-size:22px}.band p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;max-width:60ch}.band .actions{margin:0}
+  footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--text);text-decoration:none}
+  @media(max-width:860px){.hero,.demo-grid{grid-template-columns:1fr}.who{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}.top-links{display:none}.chat-log{max-height:48vh}}
+  @media(max-width:520px){.who{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../reservas/" aria-label="Carta Viva Recepcionista IA">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7be0b1"/><stop offset="1" stop-color="#ffcf7a"/></linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="#0f1a16" stroke="rgba(255,255,255,.12)"/>
+        <path d="M18 21h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H32l-8 7v-7h-6a4 4 0 0 1-4-4V25a4 4 0 0 1 4-4Z" fill="none" stroke="url(#cv)" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="25" cy="32" r="2.4" fill="url(#cv)"/><circle cx="32" cy="32" r="2.4" fill="url(#cv)"/><circle cx="39" cy="32" r="2.4" fill="url(#cv)"/>
+      </svg>
+      <span><b>CARTA VIVA · RESERVAS</b><span>Recepcionista IA 24/7</span></span>
+    </a>
+    <nav class="top-links" aria-label="Enlaces">
+      <a class="pill" href="#demo">Probar demo</a>
+      <a class="pill" href="#planes">Planes</a>
+      <a class="pill" href="../recursos/">Recursos gratis</a>
+      <a class="pill" href="../agenda/">Agenda Vanegas DJ</a>
+      <a class="pill" href="https://wa.me/573008543156?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20recepcionista%20IA%20para%20mi%20negocio." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">WhatsApp · Voz · Agenda real · Resumen diario</span>
+      <h1>Contesta, agenda y te avisa.<br><em>Hasta cuando estás cerrado.</em></h1>
+      <p class="lead">Una recepcionista con IA para restaurantes, hoteles, fincas, clínicas y salones: responde por WhatsApp, entiende notas de voz, consulta tu agenda real, reserva la cita, guarda la ficha y te manda el resumen del día. Si algo falla, te avisa a ti.</p>
+      <div class="tags"><span class="tag">Atiende 24/7</span><span class="tag">Texto y notas de voz</span><span class="tag">Agenda real</span><span class="tag">Recordatorios</span><span class="tag">Paso a humano</span></div>
+    </div>
+    <div class="anim-card" aria-hidden="true">
+      <div class="node"><span class="ic">✆</span><b>Mensaje nuevo</b><small>23:47 · WhatsApp</small></div>
+      <div class="node"><span class="ic">🎙</span><b>Entiende la nota de voz</b><small>transcribe</small></div>
+      <div class="node"><span class="ic">📅</span><b>Agenda la cita</b><small>09:30 libre</small></div>
+      <div class="node"><span class="ic">🔔</span><b>Te avisa a ti</b><small>Resumen diario</small></div>
+    </div>
+  </section>
+
+  <section class="sec" id="demo">
+    <div class="sec-title">
+      <h2>Mira cómo atendería a tu cliente</h2>
+      <p>Esta es una demo interactiva. Prueba una reserva como si fueras tu cliente; al final verás el mensaje que recibirías tú por WhatsApp.</p>
+    </div>
+    <div class="demo-grid">
+      <section class="card chat-card" aria-label="Demo de recepcionista IA">
+        <div class="chat-head">
+          <div class="avatar">CV</div>
+          <div><b>Recepcionista IA · Demo</b><small>Carta Viva · responde al instante</small></div>
+          <div class="online"><i></i>En línea</div>
+        </div>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <div class="composer">
+          <div id="quick" class="quick"></div>
+          <div id="input-area" class="input-row"></div>
+          <div id="error" class="error" role="alert"></div>
+          <div class="hint">Demo con datos de ejemplo. En tu negocio la cita se crea en tu calendario real. No inventamos disponibilidad ni precios.</div>
+        </div>
+      </section>
+      <aside class="card steps" aria-label="Cómo funciona">
+        <h3 style="margin:0 0 4px;font-size:12px;letter-spacing:.12em;color:var(--mint);text-transform:uppercase">Cómo funciona</h3>
+        <div class="step"><span class="n">1</span><div><b>Escucha</b><p>Recibe el mensaje de WhatsApp y transcribe las notas de voz para entenderlas.</p></div></div>
+        <div class="step"><span class="n">2</span><div><b>Entiende</b><p>Detecta qué necesita el cliente, revisa tu agenda real y consulta tus reglas y servicios.</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>Agenda</b><p>Ofrece horarios libres, crea la cita en tu calendario, guarda la ficha y envía la ubicación.</p></div></div>
+        <div class="step"><span class="n">4</span><div><b>Reporta</b><p>Cada mañana te manda el resumen de citas nuevas y recordatorios a los clientes.</p></div></div>
+        <div class="hint" style="margin-top:2px">Tus precios, horarios y disponibilidad salen de tus tablas y calendario, no de la imaginación de la IA.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title"><h2>¿Para quién es?</h2><p>Ideal si tu negocio recibe reservas, citas o pedidos todos los días y se te quedan mensajes sin contestar.</p></div>
+    <div class="who">
+      <div class="card"><span class="ic">🍽️</span><b>Restaurantes y cafés</b><p>Reservas de mesa, pedidos, eventos privados y preguntas frecuentes.</p></div>
+      <div class="card"><span class="ic">🏡</span><b>Hoteles, fincas y salones</b><p>Disponibilidad, cotizaciones, visitas guiadas y eventos.</p></div>
+      <div class="card"><span class="ic">🦷</span><b>Clínicas y estética</b><p>Agenda de citas, urgencias, recordatorios y fichas de pacientes.</p></div>
+      <div class="card"><span class="ic">✂️</span><b>Barberías, spas y talleres</b><p>Reservas de servicios, presupuestos y seguimiento de clientes.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="planes">
+    <div class="sec-title"><h2>Planes para arrancar</h2><p>Empezamos simple y agregamos IA cuando ya esté funcionando lo básico.</p></div>
+    <div class="plans">
+      <div class="card plan">
+        <h3>Agenda web</h3>
+        <p class="tagline">Para profesionales, DJs y negocios que quieren ordenar sus citas y verse profesionales.</p>
+        <ul><li>Página de agenda con tu marca</li><li>Formulario guiado y resumen</li><li>Envío directo a WhatsApp</li><li>Calendario Cal.com + Google Calendar</li></ul>
+        <div class="hint">Ya tienes un ejemplo funcionando:<br><a href="../agenda/" style="color:var(--mint)">agenda de Vanegas DJ →</a></div>
+        <a class="btn primary small" href="https://wa.me/573008543156?text=Hola%2C%20quiero%20mi%20agenda%20web%20como%20la%20de%20Vanegas%20DJ." target="_blank" rel="noopener">Quiero mi agenda web</a>
+      </div>
+      <div class="card plan featured">
+        <h3>Recepcionista IA 24/7</h3>
+        <p class="tagline">El flujo completo: contesta en WhatsApp, entiende audios, agenda y te reporta.</p>
+        <ul><li>WhatsApp Business + agente IA</li><li>Notas de voz transcritas</li><li>Agenda real con horarios libres</li><li>Ficha del cliente y resumen diario</li><li>Recordatorios y paso a humano</li><li>Alertas a ti si algo falla</li></ul>
+        <a class="btn primary small" href="https://wa.me/573008543156?text=Hola%2C%20quiero%20la%20demo%20de%20la%20recepcionista%20IA%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero la demo</a>
+      </div>
+      <div class="card plan">
+        <h3>Carta Viva + Reservas</h3>
+        <p class="tagline">Todo integrado: carta digital con pedidos y QR + reservas y citas atendidas por IA.</p>
+        <ul><li>Carta digital con tus productos</li><li>Pedidos por WhatsApp</li><li>Reservas y citas 24/7</li><li>Resumen para cocina/encargado</li></ul>
+        <a class="btn primary small" href="https://wa.me/573008543156?text=Hola%2C%20quiero%20Carta%20Viva%20%2B%20reservas%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero todo integrado</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title"><h2>Preguntas frecuentes</h2><p>Lo que todo dueño pregunta antes de montar su recepcionista IA.</p></div>
+    <div class="faq">
+      <details><summary>¿Reemplaza a mi personal?</summary><p>No. Lo que hace es atender los mensajes que se pierden cuando estás ocupado, cerrado o sin gente; los temas importantes te los pasa a ti o a tu equipo con el resumen listo.</p></details>
+      <details><summary>¿Puedo usar mi número actual de WhatsApp?</summary><p>Se necesita WhatsApp Business Platform (Cloud API); verificamos el número y la cuenta Business. También se puede usar un número dedicado para evitar mezclar tus chats personales.</p></details>
+      <details><summary>¿La IA inventa precios o disponibilidad?</summary><p>No. En la implementación bien hecha, los precios, horarios y citas salen de tus tablas y tu calendario real; la IA sólo interpreta el mensaje y propone opciones reales.</p></details>
+      <details><summary>¿Es seguro y protege los datos de mis clientes?</summary><p>Trabajamos con permisos mínimos, accesos controlados y registros. Para datos sensibles (salud) se deben cumplir las normas colombianas de protección de datos personales (Ley 1581).</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño del negocio, los canales y cuántas conversaciones tenga. Hay costos de herramientas (WhatsApp API y consumo de IA) que se cotizan aparte y se pueden optimizar usando modelos más económicos.</p></details>
+      <details><summary>¿Qué necesito para empezar?</summary><p>Tu lista de servicios y precios, tu disponibilidad/horarios, tu calendario y un número de WhatsApp para el negocio. Te acompañamos en la configuración y pruebas antes de abrirlo a tus clientes.</p></details>
+    </div>
+  </section>
+
+  <section class="band">
+    <div>
+      <h2>¿Lo quieres instalado en tu negocio?</h2>
+      <p>Agendamos una llamada de 15 minutos, revisamos tu caso y te decimos con claridad qué se puede automatizar primero y cuánto cuesta.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="https://cal.com/vanegas-dj/cotizacion" target="_blank" rel="noopener">Agendar diagnóstico de 15 min</a>
+      <a class="btn ghost" href="https://wa.me/573008543156?text=Hola%2C%20quiero%20que%20me%20cuenten%20m%C3%A1s%20de%20la%20recepcionista%20IA%20para%20mi%20negocio." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Carta Viva · Recepcionista IA · Hecho por Vanegas DJ</span>
+    <span><a href="../agenda/">Agenda Vanegas DJ</a> · <a href="../recursos/">Recursos gratis</a> · <a href="https://instagram.com/vanegasdj.co" target="_blank" rel="noopener">Instagram</a></span>
+  </footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  const WA='573008543156';
+  const params=new URLSearchParams(location.search);
+  const REF=(params.get('ref')||'').trim().slice(0,60);
+  const $=(s,r=document)=>r.querySelector(s);
+  const log=$('#chat-log'),quick=$('#quick'),inputArea=$('#input-area'),errorEl=$('#error');
+  const state={step:0,data:{type:'',date:'',time:'',people:'',name:''}};
+  const todayStr=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;})();
+  $('#year').textContent=new Date().getFullYear();
+  const shortDate=(iso)=>{if(!iso)return'';const d=new Date(iso+'T12:00:00');return new Intl.DateTimeFormat('es-CO',{weekday:'short',day:'numeric',month:'long',year:'numeric'}).format(d);};
+  function addMsg(role,text){const el=document.createElement('div');el.className='msg '+role;el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;}
+  function typingThen(fn,delay=350){const t=document.createElement('div');t.className='msg bot typing';t.innerHTML='<span></span><span></span><span></span>';log.appendChild(t);log.scrollTop=log.scrollHeight;setTimeout(()=>{t.remove();fn();},delay);}
+  function clearUI(){quick.innerHTML='';inputArea.innerHTML='';errorEl.textContent='';}
+  function addChip(label,fn){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label;b.addEventListener('click',fn);quick.appendChild(b);return b;}
+  function textInput(ph,aria,onSubmit,btnText='Continuar'){
+    const inp=document.createElement('input');inp.type='text';inp.placeholder=ph;inp.setAttribute('aria-label',aria);inputArea.appendChild(inp);
+    const b=document.createElement('button');b.type='button';b.className='btn primary small';b.textContent=btnText;b.addEventListener('click',()=>onSubmit(inp.value));inputArea.appendChild(b);
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onSubmit(inp.value);}});
+  }
+  const typeCfg={
+    'Restaurante / café':{noun:'mesa',times:['12:30 p. m.','3:00 p. m.','7:30 p. m.','9:00 p. m.'],people:['2 personas','4 personas','6 personas','Más de 6']},
+    'Hotel / finca / salón':{noun:'reserva',times:['3:00 p. m.','6:00 p. m.','8:00 p. m.'],people:['2 personas','4 personas','6 personas','Más de 6']},
+    'Clínica / barbería / spa':{noun:'cita',times:['9:00 a. m.','11:00 a. m.','2:00 p. m.','4:30 p. m.'],people:['1 persona','2 personas','3 personas','4 o más']}
+  };
+  function cfg(){return typeCfg[state.data.type]||typeCfg['Restaurante / café'];}
+  function askStep(n){
+    state.step=n; clearUI();
+    if(n===0){
+      typingThen(()=>{addMsg('bot','¡Hola! 👋 Soy la recepcionista IA de Carta Viva (demo). Puedo atender reservas y citas por WhatsApp, incluso cuando tu negocio está cerrado.\n¿Qué tipo de negocio quieres probar?');
+        Object.keys(typeCfg).forEach(t=>addChip(t,()=>{addMsg('user',t);state.data.type=t;askStep(1);}));});
+    } else if(n===1){
+      typingThen(()=>{addMsg('bot','Perfecto. ¿Para qué fecha quieres la reserva?');
+        const inp=document.createElement('input');inp.type='date';inp.min=todayStr;inp.setAttribute('aria-label','Fecha de la reserva');inputArea.appendChild(inp);
+        const b=document.createElement('button');b.type='button';b.className='btn primary small';b.textContent='Ver horarios';
+        b.addEventListener('click',()=>{if(!inp.value){errorEl.textContent='Elige una fecha.';return;}if(inp.value<todayStr){errorEl.textContent='La fecha debe ser hoy o en adelante.';return;}state.data.date=inp.value;addMsg('user',shortDate(inp.value));askStep(2);});
+        inputArea.appendChild(b);
+        addChip('Mañana',()=>{const d=new Date();d.setDate(d.getDate()+1);const s=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;state.data.date=s;addMsg('user','Mañana ('+shortDate(s)+')');askStep(2);});
+      });
+    } else if(n===2){
+      typingThen(()=>{addMsg('bot','Estos son los horarios disponibles para '+shortDate(state.data.date)+':');
+        cfg().times.forEach(t=>addChip(t,()=>{state.data.time=t;addMsg('user',t);askStep(3);}));});
+    } else if(n===3){
+      typingThen(()=>{addMsg('bot','¿Para cuántas personas?');
+        cfg().people.forEach(p=>addChip(p,()=>{state.data.people=p;addMsg('user',p);askStep(4);}));});
+    } else if(n===4){
+      typingThen(()=>{addMsg('bot','¿A nombre de quién hago la reserva?');
+        textInput('Tu nombre','Nombre del cliente',(v)=>{if(!v.trim()){errorEl.textContent='Escribe tu nombre.';return;}state.data.name=v.trim();addMsg('user',v.trim());askStep(5);});
+      });
+    } else if(n===5){ finish(); }
+  }
+  function finish(){
+    clearUI();
+    const d=state.data,c=cfg();
+    typingThen(()=>{
+      addMsg('bot',`¡Listo, ${d.name}! ✅ Aparté tu ${c.noun} para ${d.people} el ${shortDate(d.date)} a las ${d.time}.\n\nTe enviaría la ubicación y un recordatorio antes de la cita.\n\n(Esto es una demo. En tu negocio, la recepcionista IA crea la reserva real en tu calendario y te manda el resumen a ti.)`);
+      const msg=`Hola, quiero una recepcionista IA como la demo para mi negocio.\n\n• Tipo: ${d.type}\n• Fecha: ${shortDate(d.date)} ${d.time}\n• Personas: ${d.people}\n• Nombre: ${d.name}\n${REF?'• Ref: '+REF+'\n':''}\n¿Me cuentan cómo funciona y cuánto cuesta?`;
+      const wrap=document.createElement('div');wrap.className='actions';
+      const a=document.createElement('a');a.className='btn primary small';a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';a.textContent='Quiero esto en mi negocio';
+      const b=document.createElement('a');b.className='btn ghost small';b.href='https://cal.com/vanegas-dj/cotizacion';b.target='_blank';b.rel='noopener';b.textContent='Agendar diagnóstico (15 min)';
+      const again=document.createElement('button');again.type='button';again.className='btn ghost small';again.textContent='Probar otra vez';again.addEventListener('click',()=>{log.innerHTML='';state.data={type:'',date:'',time:'',people:'',name:''};askStep(0);});
+      wrap.appendChild(a);wrap.appendChild(b);wrap.appendChild(again);log.appendChild(wrap);log.scrollTop=log.scrollHeight;
+    },420);
+  }
+  askStep(0);
+})();
+</script>
+</body>
+</html>
